@@ -16,5 +16,4 @@ const COMPONENT={
   on:b => b.addEventListener('click', () => { if (b.classList.contains('kx-run')) return; const t = (parseFloat(kxVar(b, '--kx-time')) || 1.6) * 1000, html = b.innerHTML; b.classList.add('kx-run'); b.textContent = b.dataset.loading || 'Loading\u2026'; setTimeout(() => { b.classList.add('kx-done'); b.textContent = b.dataset.done || 'Done \u2713' }, t); setTimeout(() => { b.classList.remove('kx-run', 'kx-done'); b.innerHTML = html }, t + 1300) }),
   groups:[{"g":"Label","f":[{"l":"Text","t":"text","d":"Save changes"}]},{"g":"Color","f":[{"l":"Background","v":"--kx-bg","t":"color","d":"#2563eb"},{"l":"Fill","v":"--kx-fill","t":"color","d":"#60a5fa"},{"l":"Text","v":"--kx-fg","t":"color","d":"#ffffff"}]},{"g":"Shape","f":[{"l":"Radius","v":"--kx-radius","t":"range","min":0,"max":40,"d":14,"u":"px","step":1},{"l":"Text size","v":"--kx-size","t":"range","min":0.8,"max":1.6,"d":1,"u":"rem","step":0.05}]},{"g":"Motion","f":[{"l":"Duration","v":"--kx-time","t":"range","min":0.5,"max":4,"d":1.6,"u":"s","step":0.1}]}]},
 
- /* ══════════════════════════ NEW CARDS ══════════════════════════ */
 }
