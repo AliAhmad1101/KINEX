@@ -3,7 +3,7 @@ const kxBtn=`.kx-b{--kx-fg:#fff;--kx-radius:999px;--kx-size:1rem;display:inline-
 .kx-b:disabled{opacity:.5;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){.kx-b,.kx-b *{animation:none!important;transition-duration:.01s!important}}
 `;
-const kxHold=b=>{ /* kinex.js runtime: key 'hold-btn' */
+const kxHold=b=>{ 
   let timer,back;
   const stop=()=>{clearTimeout(timer);clearTimeout(back)};
   const reset=()=>{b.classList.remove('kx-holding','kx-held');if(b.dataset.kxLabel){b.textContent=b.dataset.kxLabel;delete b.dataset.kxLabel}};
