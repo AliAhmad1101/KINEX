@@ -28,7 +28,6 @@ const COMPONENT={
 .kx-b-hold.kx-held{color:#04120a;box-shadow:0 0 0 3px color-mix(in srgb,var(--kx-fill) 40%,transparent)}
 .kx-b-hold:hover{filter:brightness(1.08)}`,
   html:'<button class="kx-b kx-b-hold">Hold to delete</button>',
-  /* kinex.js: paste the kxHold() function above into the runtime table under the key "hold-btn" */
   on:kxHold,kinex:kxHold,
   groups:[{"g":"Label","f":[{"l":"Text","t":"text","d":"Hold to delete"}]},{"g":"Color","f":[{"l":"Background","v":"--kx-bg","t":"color","d":"#1f2937"},{"l":"Fill","v":"--kx-fill","t":"color","d":"#22c55e"},{"l":"Text","v":"--kx-fg","t":"color","d":"#ffffff"}]},{"g":"Shape","f":[{"l":"Radius","v":"--kx-radius","t":"range","min":0,"max":40,"d":40,"u":"px","step":1},{"l":"Text size","v":"--kx-size","t":"range","min":0.8,"max":1.6,"d":1,"u":"rem","step":0.05}]},{"g":"Motion","f":[{"l":"Hold time","v":"--kx-time","t":"range","min":0.4,"max":3,"d":1.2,"u":"s","step":0.1}]}]}
 }
