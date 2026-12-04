@@ -69,21 +69,26 @@
       "primary": "#0A0A0A",
       "secondary": "#141414",
       "tertiary": "#1F1F1F",
-      "glass": "rgba(255,255,255,0.06)"
+      "glass": "rgba(255,255,255,0.06)",
+      "modal": "#111111",
+      "button-secondary": "#262626",
+      "overlay": "rgba(0,0,0,0.72)"
     },
 
 
     "text": {
       "primary": "#FFFFFF",
       "secondary": "#A3A3A3",
-      "muted": "#737373"
+      "muted": "#737373",
+      "on-accent": "#050506"
     },
 
 
     "border": {
       "default": "#2A2A2A",
       "subtle": "#1F1F1F",
-      "strong": "#404040"
+      "strong": "#404040",
+      "modal": "rgba(255,255,255,0.08)"
     },
 
 
@@ -97,6 +102,7 @@
     "status": {
       "success": "#30D158",
       "warning": "#EAB308",
+      "danger": "#FF453A",
       "error": "#EF4444",
       "info": "#3B82F6"
     }
