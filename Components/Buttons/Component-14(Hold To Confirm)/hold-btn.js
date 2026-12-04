@@ -20,7 +20,6 @@ const kxHold=b=>{
   b.addEventListener('contextmenu',e=>e.preventDefault())};
 const COMPONENT={
  'hold-btn':{name:'Hold To Confirm',desc:'Only fires once you have held it, with a fill that tracks your press.',cat:'Buttons',tag:'button',label:'Hold to delete',inner:'Hold to delete',hint:'Press and hold it',
-  /* kinex.js: paste the css AND the kinex function below */
   css:kxBtn+`/* kinex.js: paste this css */
 .kx-b-hold{--kx-bg:#1f2937;--kx-fill:#22c55e;--kx-time:1.2s;--kx-radius:999px;background:var(--kx-bg);touch-action:none;user-select:none;-webkit-user-select:none;transition:color .25s,box-shadow .3s}
 .kx-b-hold::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--kx-fill);transform:scaleX(0);transform-origin:left;transition:transform .16s ease-out}
