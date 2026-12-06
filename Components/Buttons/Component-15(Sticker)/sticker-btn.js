@@ -5,7 +5,6 @@ const kxBtn=`.kx-b{--kx-fg:#fff;--kx-radius:999px;--kx-size:1rem;display:inline-
 `;
 const COMPONENT={
  'sticker-btn':{name:'Sticker',desc:'A die-cut sticker with a dashed cut line that slaps down when pressed.',cat:'Buttons',tag:'button',label:'Stick it',inner:'Stick it',hint:'Hover and click it',
-  /* kinex.js: paste the css below; no JS needed */
   css:kxBtn+`/* kinex.js: paste this css */
 .kx-b-sticker{--kx-bg:#fde047;--kx-fg:#181410;--kx-radius:10px;overflow:visible;background:var(--kx-bg);color:var(--kx-fg);border:3px solid var(--kx-fg);box-shadow:5px 5px 0 var(--kx-fg);transform:rotate(-2deg);transition:transform .22s cubic-bezier(.2,1.5,.35,1),box-shadow .22s}
 .kx-b-sticker::before{content:'';position:absolute;inset:-11px;border:2px dashed color-mix(in srgb,var(--kx-fg) 38%,transparent);border-radius:calc(var(--kx-radius) + 9px);pointer-events:none}
