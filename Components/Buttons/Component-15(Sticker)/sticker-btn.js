@@ -13,5 +13,4 @@ const COMPONENT={
   html:'<button class="kx-b kx-b-sticker">Stick it</button>',
   groups:[{"g":"Label","f":[{"l":"Text","t":"text","d":"Stick it"}]},{"g":"Color","f":[{"l":"Sticker","v":"--kx-bg","t":"color","d":"#fde047"},{"l":"Ink","v":"--kx-fg","t":"color","d":"#181410"}]},{"g":"Shape","f":[{"l":"Radius","v":"--kx-radius","t":"range","min":0,"max":30,"d":10,"u":"px","step":1},{"l":"Text size","v":"--kx-size","t":"range","min":0.8,"max":1.6,"d":1,"u":"rem","step":0.05}]}]},
 
- /* ═══════════════════════ NEW TEXT EFFECTS ═══════════════════════ */
 }
