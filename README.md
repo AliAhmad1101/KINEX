@@ -17,9 +17,6 @@ This repository is our internal development environment. It contains source code
 | Development Guidelines | [DEVELOPMENT.md](DEVELOPMENT.md) |
 | Source Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
-| Active Tasks | [TASKS.md](TASKS.md) |
-| Changelog | [CHANGELOG.md](CHANGELOG.md) |
-| Decisions | [DECISIONS.md](DECISIONS.md) |
 
 ## Current Status
 
