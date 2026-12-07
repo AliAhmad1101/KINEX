@@ -48,4 +48,4 @@ The final distribution format and build process must be documented once finalize
 
 ## 7. Architecture Changes
 
-Major changes to module structure, public APIs, dependencies, or distribution strategy should be recorded in DECISIONS.md.
+Major changes to module structure, public APIs, dependencies, or distribution strategy should be recorded.
