@@ -45,7 +45,9 @@
   const code = () => { // only the component itself: the kinex.js link lives on the homepage
     const st = F.filter(f => f.v && S[f.k]).map(f => `${f.v}:${S[f.k]}${f.u}`), t = C.tag || 'div';
     const open = `<${t} data-kinex="${id}"${st.length ? `\n${' '.repeat(t.length + 2)}style="${st.join(';')}"` : ''}>`;
-    txt = C.tag ? `${open}${esc(S.label || C.label)}</${t}>` : `${open}\n  ${C.inner}\n</${t}>`;
+    txt = C.tag 
+? `${open}${esc(S.label || C.label)}</${t}>`
+: `${open}\n  ${C.inner || C.html || ''}\n</${t}>`;
     $('#code').innerHTML = esc(txt).replace(/(&lt;!--.*?--&gt;)/g, '<i>$1</i>');
   };
   const render = side => {
