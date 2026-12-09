@@ -30,6 +30,7 @@ main{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-content:sta
 .cell::before{position:absolute;top:.8rem;left:1rem;counter-increment:c;content:counter(c,decimal-leading-zero);font-size:.72rem;color:var(--ac)}
 .live{display:grid;place-items:center;min-height:238px}
 .cell .live>*{--kx-w:170px} /* previews are shown smaller than real size */
+.live{ display:grid;place-items:center; width:100%; height:238px;}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;padding-top:.8rem;border-top:1px solid #30D15833}
 .meta small{display:block;max-width:15rem;color:#8a8a94;font-size:.78rem;line-height:1.4}
 .soon{justify-content:center;border-style:dashed;border-color:#30D15844;color:#6b6b73;font-size:.9rem}
