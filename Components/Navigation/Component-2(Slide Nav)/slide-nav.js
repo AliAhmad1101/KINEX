@@ -13,7 +13,7 @@ const COMPONENT={
 .kx-slide a:focus-visible{box-shadow:0 0 0 2px var(--kx-accent)}
 @media(prefers-reduced-motion:reduce){.kx-slide-ink{transition:none!important}}`,
   html:'<nav class="kx-slide"><span class="kx-slide-ink" aria-hidden="true"></span><a href="#work">Work</a><a href="#studio" class="is-on">Studio</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>',
-  /* kinex.js: paste the slide function below into the runtime table under the key "slide-nav" */
+ 
   on:n=>{const ink=n.querySelector('.kx-slide-ink'),links=[...n.querySelectorAll('a')];
    const current=()=>n.querySelector('a.is-on')||links[0];
    const put=el=>{if(!el||!ink)return;const r=el.getBoundingClientRect(),b=n.getBoundingClientRect();
