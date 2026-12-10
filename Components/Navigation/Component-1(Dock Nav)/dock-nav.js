@@ -1,7 +1,4 @@
-/* KINEX.js component — Dock Nav (id: dock-nav)
-   A glass dock whose icons swell and rise toward your pointer, macOS style.
-   Load kinex.js from the CDN and use: <div data-kinex="dock-nav">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const kxDockLinks="<a href=\"#\" aria-label=\"Home\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 10.6 12 3.4l8.5 7.2\"/><path d=\"M5.6 9.6V20h12.8V9.6\"/></svg></a>\n  <a href=\"#\" aria-label=\"Search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4-4\"/></svg></a>\n  <a href=\"#\" aria-label=\"Library\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 9 5-9 5-9-5 9-5Z\"/><path d=\"m3 13 9 5 9-5\"/><path d=\"m3 17.5 9 5 9-5\"/></svg></a>\n  <a href=\"#\" aria-label=\"Messages\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m4 7.5 8 5.5 8-5.5\"/></svg></a>\n  <a href=\"#\" aria-label=\"Settings\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3.1\"/><path d=\"M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6\"/></svg></a>";
 
 const COMPONENT={
