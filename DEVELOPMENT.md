@@ -5,7 +5,6 @@
 - Git and GitHub
 - Visual Studio Code
 - Modern web browser
-- 
 The library should remain compatible with its intended browser-based JavaScript usage.
 
 ## 2. Development Workflow
