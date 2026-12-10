@@ -4,7 +4,7 @@ const kxDockLinks="<a href=\"#\" aria-label=\"Home\"><svg viewBox=\"0 0 24 24\" 
 const COMPONENT={
  'dock-nav':{name:'Dock Nav',hint:'Glide your cursor along the dock',desc:'A glass dock whose icons swell and rise toward your pointer, macOS style.',cat:'Navigation',featured:true,
   inner:kxDockLinks,
-  /* kinex.js: paste the css AND the kinex function below */
+
   css:`/* kinex.js: paste this css */
 .kx-dock{--kx-bg:#121218cc;--kx-fg:#f2f2f6;--kx-accent:#30d158;--kx-size:52px;--kx-radius:24px;display:inline-flex;align-items:flex-end;gap:.5rem;padding:.6rem .7rem;border-radius:var(--kx-radius);background:var(--kx-bg);border:1px solid #ffffff1f;box-shadow:0 20px 44px #00000080,inset 0 1px 0 #ffffff26;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);font-family:inherit}
 .kx-dock a{--kx-sc:1;--kx-lift:0px;position:relative;display:grid;place-items:center;width:var(--kx-size);height:var(--kx-size);border-radius:calc(var(--kx-size)*.3);color:var(--kx-fg);background:#ffffff0e;border:1px solid #ffffff14;text-decoration:none;transform-origin:50% 100%;transform:translateY(var(--kx-lift)) scale(var(--kx-sc));transition:transform .28s cubic-bezier(.2,1.5,.35,1),background .25s,color .25s,border-color .25s;outline:none}
