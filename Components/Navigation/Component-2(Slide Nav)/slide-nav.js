@@ -2,7 +2,7 @@
 const COMPONENT={
  'slide-nav':{name:'Slide Nav',hint:'Move across the links',desc:'A pill nav whose inked indicator glides to whichever link you touch.',cat:'Navigation',featured:true,
   inner:'<span class="kx-slide-ink" aria-hidden="true"></span>\n  <a href="#work">Work</a>\n  <a href="#studio" class="is-on">Studio</a>\n  <a href="#writing">Writing</a>\n  <a href="#contact">Contact</a>',
-  /* kinex.js: paste the css AND the kinex function below */
+  
   css:`/* kinex.js: paste this css */
 .kx-slide{--kx-bg:#0f0f14;--kx-fg:#a3a3ae;--kx-on:#f5f5f7;--kx-accent:#30d158;--kx-radius:999px;position:relative;display:inline-flex;align-items:center;gap:.15rem;padding:.3rem;border-radius:var(--kx-radius);background:var(--kx-bg);border:1px solid #ffffff17;box-shadow:0 14px 32px #00000073,inset 0 1px 0 #ffffff14;font-family:inherit}
 .kx-slide-ink{position:absolute;top:.3rem;bottom:.3rem;left:0;width:0;border-radius:999px;background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff24;opacity:0;transition:transform .44s cubic-bezier(.2,.9,.3,1),width .44s cubic-bezier(.2,.9,.3,1),opacity .3s}
