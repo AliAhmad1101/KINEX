@@ -1,7 +1,4 @@
-/* KINEX.js component — Slide Nav (id: slide-nav)
-   A pill nav whose inked indicator glides to whichever link you touch.
-   Load kinex.js from the CDN and use: <div data-kinex="slide-nav">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const COMPONENT={
  'slide-nav':{name:'Slide Nav',hint:'Move across the links',desc:'A pill nav whose inked indicator glides to whichever link you touch.',cat:'Navigation',featured:true,
   inner:'<span class="kx-slide-ink" aria-hidden="true"></span>\n  <a href="#work">Work</a>\n  <a href="#studio" class="is-on">Studio</a>\n  <a href="#writing">Writing</a>\n  <a href="#contact">Contact</a>',
