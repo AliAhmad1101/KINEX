@@ -16,7 +16,7 @@ const COMPONENT={
 .kx-dock a:active{transform:translateY(var(--kx-lift)) scale(calc(var(--kx-sc)*.94))}
 @media(prefers-reduced-motion:reduce){.kx-dock a,.kx-dock a::after{transition:none!important}}`,
   html:'<nav class="kx-dock">'+kxDockLinks+'</nav>',
-  /* kinex.js: paste the dock function below into the runtime table under the key "dock-nav" */
+
   on:d=>{const items=[...d.querySelectorAll('a')];
    const move=e=>items.forEach(it=>{const r=it.getBoundingClientRect(),dist=Math.abs(e.clientX-(r.left+r.width/2)),sc=1+Math.max(0,1-dist/130)*.85;
     it.style.setProperty('--kx-sc',sc.toFixed(3));it.style.setProperty('--kx-lift',(-(sc-1)*22).toFixed(1)+'px')});
