@@ -1685,7 +1685,12 @@ mask-composite:intersect}
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", rest);
 
-  },
+  }, 
+  `<div class="kx-liquidglass__scene"></div>
+
+  <div class="kx-liquidglass__lens">
+    <div class="kx-liquidglass__scene"></div>
+  </div>`
 
 ],
 
