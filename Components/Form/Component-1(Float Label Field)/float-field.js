@@ -1,7 +1,4 @@
-/* KINEX.js component — Float Label Field (id: float-field)
-   A quiet input whose label lifts into a micro caption as you focus.
-   Load kinex.js from the CDN and use: <div data-kinex="float-field">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const COMPONENT={
  'float-field':{name:'Float Label Field',hint:'Click the field and type',desc:'A quiet input whose label lifts into a micro caption as you focus.',cat:'Forms',featured:true,
   inner:'<input type="email" placeholder=" " autocomplete="email">\n  <span>Email address</span>',
