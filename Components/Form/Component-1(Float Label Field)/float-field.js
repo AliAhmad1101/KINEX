@@ -2,7 +2,7 @@
 const COMPONENT={
  'float-field':{name:'Float Label Field',hint:'Click the field and type',desc:'A quiet input whose label lifts into a micro caption as you focus.',cat:'Forms',featured:true,
   inner:'<input type="email" placeholder=" " autocomplete="email">\n  <span>Email address</span>',
-  /* kinex.js: paste this css below; no JS needed */
+
   css:`/* kinex.js: paste this css */
 .kx-field{--kx-bg:#0e0e13;--kx-fg:#f2f2f6;--kx-line:#2a2a34;--kx-accent:#30d158;--kx-radius:12px;position:relative;display:block;box-sizing:border-box;width:100%;max-width:330px;font-family:inherit}
 .kx-field input{box-sizing:border-box;width:100%;padding:1.42rem 1rem .62rem;border-radius:var(--kx-radius);border:1px solid var(--kx-line);background:var(--kx-bg);color:var(--kx-fg);font-family:inherit;font-size:.95rem;font-weight:500;line-height:1.3;outline:none;transition:border-color .25s,box-shadow .25s}
