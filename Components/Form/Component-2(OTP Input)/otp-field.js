@@ -13,7 +13,7 @@ const COMPONENT={
 .kx-otp.kx-done input{border-color:var(--kx-accent);background:color-mix(in srgb,var(--kx-accent) 10%,#0f0f14);box-shadow:0 0 0 1px var(--kx-accent)}
 @media(prefers-reduced-motion:reduce){.kx-otp input{transition:none!important}}`,
   html:'<div class="kx-otp" role="group" aria-label="Verification code">'+kxOtpCells+'</div>',
-  /* kinex.js: paste the otp function below into the runtime table under the key "otp-field" */
+
   on:o=>{const ins=[...o.querySelectorAll('input')];
    ins.forEach((i,idx)=>{
     i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(-1);i.classList.toggle('kx-filled',!!i.value);
