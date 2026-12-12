@@ -5,7 +5,7 @@ const COMPONENT={
  'otp-field':{name:'OTP Input',hint:'Type, paste or backspace through the cells',desc:'Segmented verification code cells that advance, accept a paste and confirm when full.',cat:'Forms',featured:true,
   inner:kxOtpCells,
 
-  css:`/* kinex.js: paste this css */
+  css:`
 .kx-otp{--kx-bg:#0f0f14;--kx-fg:#f5f5f7;--kx-line:#2b2b35;--kx-accent:#30d158;--kx-radius:12px;--kx-cell:44px;display:inline-flex;gap:.5rem;font-family:inherit}
 .kx-otp input{box-sizing:border-box;width:var(--kx-cell);height:calc(var(--kx-cell)*1.18);border-radius:var(--kx-radius);border:1px solid var(--kx-line);background:var(--kx-bg);color:var(--kx-fg);text-align:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.15rem;font-weight:700;caret-color:var(--kx-accent);outline:none;transition:border-color .2s,box-shadow .2s,transform .2s,background .2s}
 .kx-otp input.kx-filled{background:#ffffff0a;border-color:#ffffff33}
