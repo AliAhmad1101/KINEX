@@ -1,7 +1,4 @@
-/* KINEX.js component — OTP Input (id: otp-field)
-   Segmented verification code cells that advance, accept a paste and confirm when full.
-   Load kinex.js from the CDN and use: <div data-kinex="otp-field">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const kxOtpCells=['1','2','3','4'].map(n=>'<input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit '+n+'">').join('\n  ');
 
 const COMPONENT={
