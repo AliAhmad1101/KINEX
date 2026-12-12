@@ -1,7 +1,4 @@
-/* KINEX.js component — Morph Check (id: morph-check)
-   A checkbox that fills, springs and draws its tick with a single stroke.
-   Load kinex.js from the CDN and use: <div data-kinex="morph-check">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const kxCheckInner="<input type=\"checkbox\" checked>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"1.6\" y=\"1.6\" width=\"20.8\" height=\"20.8\" rx=\"6.4\"/><path d=\"M6.6 12.5 10.2 16 17.6 8.2\"/></svg>\n  <span>Remember this device</span>";
 
 const COMPONENT={
