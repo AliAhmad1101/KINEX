@@ -4,7 +4,7 @@ const kxCheckInner="<input type=\"checkbox\" checked>\n  <svg viewBox=\"0 0 24 2
 const COMPONENT={
  'morph-check':{name:'Morph Check',hint:'Click the box',desc:'A checkbox that fills, springs and draws its tick with a single stroke.',cat:'Forms',
   inner:kxCheckInner,
-  /* kinex.js: paste the css below; no JS needed for the visual */
+ 
   css:`/* kinex.js: paste this css */
 .kx-check{--kx-fg:#e9e9ee;--kx-accent:#30d158;--kx-size:20px;display:inline-flex;align-items:center;gap:.7rem;font-family:inherit;font-size:.92rem;font-weight:500;line-height:1.4;color:var(--kx-fg);cursor:pointer;user-select:none;-webkit-user-select:none;outline:none}
 .kx-check input{position:absolute;opacity:0;width:0;height:0}
