@@ -44,6 +44,3 @@
 
 New features, improvements, and experimental ideas should be added here after team discussion.
 
----
-
-**Rule:** The roadmap represents planned work, not a promise that every item is already implemented.
