@@ -1068,7 +1068,7 @@ html:`<div class="kx-beam" data-kx="beam-bg">
   <span class="kx-beam__ray"></span>
   <span class="kx-beam__ray"></span>
   <span class="kx-beam__ray"></span>
-</div>
+  </div>
 `,
 css:`
 @property --kx-x {
@@ -1085,34 +1085,34 @@ css:`
 
 .kx-beam {
   /* Colors */
-  --kx-beam-bg: #050706;
-  --kx-beam-color: #30d158;
-  --kx-beam-track: rgba(255, 255, 255, 0.035);
-  --kx-beam-vignette: #050706;
+--kx-beam-bg: #050706;
+--kx-beam-color: #30d158;
+--kx-beam-vignette: #050706;
+--kx-beam-track: rgba(255,255,255,0.035);
 
-  /* Beams */
-  --kx-beam-opacity: 0.85;
-  --kx-beam-width: 1px;
-  --kx-beam-length: 16%;
-  --kx-beam-angle: 18deg;
+/* Beam */
+--kx-beam-opacity: 0.85;
+--kx-beam-width: 1px;
+--kx-beam-length: 16%;
+--kx-beam-angle: 18deg;
 
-  /* Glow */
-  --kx-beam-glow-width: 14px;
-  --kx-beam-blur: 6px;
-  --kx-beam-glow-intensity: 30%;
-  --kx-beam-haze-intensity: 10%;
-  --kx-beam-haze-size: 70%;
+/* Effects */
+--kx-beam-glow-width: 14px;
+--kx-beam-blur: 6px;
+--kx-beam-glow-intensity: 30%;
 
-  /* Motion */
-  --kx-beam-speed: 9s;
-  --kx-beam-haze-speed: 8s;
+/* Motion + Interaction */
+--kx-beam-speed: 9s;
+--kx-beam-tilt: 5deg;
+--kx-beam-parallax: 24px;
+--kx-beam-follow: 1.2s;
 
-  /* Interaction */
-  --kx-beam-tilt: 5deg;
-  --kx-beam-parallax: 24px;
-  --kx-beam-spot-size: 340px;
-  --kx-beam-spot-intensity: 7%;
-  --kx-beam-follow: 1.2s;
+/* Internal values (not customizable) */
+--kx-beam-haze-intensity: 10%;
+--kx-beam-haze-size: 70%;
+--kx-beam-haze-speed: 8s;
+--kx-beam-spot-size: 340px;
+--kx-beam-spot-intensity: 7%;
 
   position: relative;
   width: 100%;
@@ -1305,189 +1305,38 @@ groups:[
   {
     g:"Colors",
     f:[
-      {
-        l:"Beam Color",
-        v:"--kx-beam-color",
-        t:"color"
-      },
-      {
-        l:"Background",
-        v:"--kx-beam-bg",
-        t:"color"
-      },
-      {
-        l:"Track Color",
-        v:"--kx-beam-track",
-        t:"color"
-      }
+      { l:"Beam Color", v:"--kx-beam-color", t:"color" },
+      { l:"Background", v:"--kx-beam-bg", t:"color" }
     ]
   },
 
   {
-    g:"Beams",
+    g:"Beam",
     f:[
-      {
-        l:"Beam Opacity",
-        v:"--kx-beam-opacity",
-        t:"range",
-        min:0,
-        max:1,
-        step:0.05
-      },
-      {
-        l:"Beam Width",
-        v:"--kx-beam-width",
-        t:"range",
-        min:1,
-        max:5,
-        step:1,
-        u:"px"
-      },
-      {
-        l:"Beam Length",
-        v:"--kx-beam-length",
-        t:"range",
-        min:5,
-        max:40,
-        step:1,
-        u:"%"
-      },
-      {
-        l:"Beam Angle",
-        v:"--kx-beam-angle",
-        t:"range",
-        min:-45,
-        max:45,
-        step:1,
-        u:"deg"
-      }
+      { l:"Opacity", v:"--kx-beam-opacity", t:"range", min:0, max:1, step:0.05 },
+      { l:"Width", v:"--kx-beam-width", t:"range", min:1, max:5, step:1, u:"px" },
+      { l:"Length", v:"--kx-beam-length", t:"range", min:5, max:40, step:1, u:"%" },
+      { l:"Angle", v:"--kx-beam-angle", t:"range", min:-45, max:45, step:1, u:"deg" }
     ]
   },
 
   {
-    g:"Glow",
+    g:"Effects",
     f:[
-      {
-        l:"Glow Width",
-        v:"--kx-beam-glow-width",
-        t:"range",
-        min:5,
-        max:40,
-        step:1,
-        u:"px"
-      },
-      {
-        l:"Blur",
-        v:"--kx-beam-blur",
-        t:"range",
-        min:0,
-        max:20,
-        step:1,
-        u:"px"
-      },
-      {
-        l:"Glow Intensity",
-        v:"--kx-beam-glow-intensity",
-        t:"range",
-        min:0,
-        max:80,
-        step:5,
-        u:"%"
-      }
-    ]
-  },
-
-  {
-    g:"Haze",
-    f:[
-      {
-        l:"Haze Intensity",
-        v:"--kx-beam-haze-intensity",
-        t:"range",
-        min:0,
-        max:40,
-        step:5,
-        u:"%"
-      },
-      {
-        l:"Haze Size",
-        v:"--kx-beam-haze-size",
-        t:"range",
-        min:30,
-        max:100,
-        step:5,
-        u:"%"
-      }
+      { l:"Glow", v:"--kx-beam-glow-intensity", t:"range", min:0, max:80, step:5, u:"%" },
+      { l:"Blur", v:"--kx-beam-blur", t:"range", min:0, max:20, step:1, u:"px" }
     ]
   },
 
   {
     g:"Motion",
     f:[
-      {
-        l:"Beam Speed",
-        v:"--kx-beam-speed",
-        t:"range",
-        min:3,
-        max:20,
-        step:1,
-        u:"s"
-      },
-      {
-        l:"Haze Speed",
-        v:"--kx-beam-haze-speed",
-        t:"range",
-        min:3,
-        max:20,
-        step:1,
-        u:"s"
-      }
-    ]
-  },
-
-  {
-    g:"Interaction",
-    f:[
-      {
-        l:"Tilt",
-        v:"--kx-beam-tilt",
-        t:"range",
-        min:0,
-        max:20,
-        step:1,
-        u:"deg"
-      },
-      {
-        l:"Parallax",
-        v:"--kx-beam-parallax",
-        t:"range",
-        min:0,
-        max:60,
-        step:2,
-        u:"px"
-      },
-      {
-        l:"Spot Size",
-        v:"--kx-beam-spot-size",
-        t:"range",
-        min:100,
-        max:600,
-        step:20,
-        u:"px"
-      },
-      {
-        l:"Spot Intensity",
-        v:"--kx-beam-spot-intensity",
-        t:"range",
-        min:0,
-        max:30,
-        step:1,
-        u:"%"
-      }
+      { l:"Speed", v:"--kx-beam-speed", t:"range", min:3, max:20, step:1, u:"s" },
+      { l:"Tilt", v:"--kx-beam-tilt", t:"range", min:0, max:20, step:1, u:"deg" },
+      { l:"Parallax", v:"--kx-beam-parallax", t:"range", min:0, max:60, step:2, u:"px" }
     ]
   }
 ]
-
 },
 'Gradient-ASCII-bg':{name:"Gradient-ASCII",
 desc:"A gradient ASCII background with customizable properties and mouse interaction.",

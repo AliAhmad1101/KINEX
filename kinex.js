@@ -431,36 +431,35 @@ mask-composite:intersect}
   }
 }
   .kx-beam {
-  /* Colors */
-  --kx-beam-bg: #050706;
-  --kx-beam-color: #30d158;
-  --kx-beam-track: rgba(255, 255, 255, 0.035);
-  --kx-beam-vignette: #050706;
+ /* Colors */
+--kx-beam-bg: #050706;
+--kx-beam-color: #30d158;
+--kx-beam-vignette: #050706;
+--kx-beam-track: rgba(255,255,255,0.035);
 
-  /* Beams */
-  --kx-beam-opacity: 0.85;
-  --kx-beam-width: 1px;
-  --kx-beam-length: 16%;
-  --kx-beam-angle: 18deg;
+/* Beam */
+--kx-beam-opacity: 0.85;
+--kx-beam-width: 1px;
+--kx-beam-length: 16%;
+--kx-beam-angle: 18deg;
 
-  /* Glow */
-  --kx-beam-glow-width: 14px;
-  --kx-beam-blur: 6px;
-  --kx-beam-glow-intensity: 30%;
-  --kx-beam-haze-intensity: 10%;
-  --kx-beam-haze-size: 70%;
+/* Effects */
+--kx-beam-glow-width: 14px;
+--kx-beam-blur: 6px;
+--kx-beam-glow-intensity: 30%;
 
-  /* Motion */
-  --kx-beam-speed: 9s;
-  --kx-beam-haze-speed: 8s;
+/* Motion + Interaction */
+--kx-beam-speed: 9s;
+--kx-beam-tilt: 5deg;
+--kx-beam-parallax: 24px;
+--kx-beam-follow: 1.2s;
 
-  /* Interaction */
-  --kx-beam-tilt: 5deg;
-  --kx-beam-parallax: 24px;
-  --kx-beam-spot-size: 340px;
-  --kx-beam-spot-intensity: 7%;
-  --kx-beam-follow: 1.2s;
-
+/* Internal values (not customizable) */
+--kx-beam-haze-intensity: 10%;
+--kx-beam-haze-size: 70%;
+--kx-beam-haze-speed: 8s;
+--kx-beam-spot-size: 340px;
+--kx-beam-spot-intensity: 7%;
   position: relative;
   width: 100%;
   height: 100%;
