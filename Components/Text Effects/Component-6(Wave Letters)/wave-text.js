@@ -9,8 +9,8 @@ const kxWave=el=>{ /* kinex.js runtime: key 'wave-text' */
   el.addEventListener('focus',()=>el.dispatchEvent(new PointerEvent('pointerenter')))};
 const COMPONENT={
  'wave-text':{name:'Wave Letters',hint:'Hover to send a wave through it',desc:'Each letter springs up and rotates in a fast staggered wave.',cat:'Text Effects',tag:'span',label:'Ripple',inner:'Ripple',
-  /* kinex.js: paste the css AND the kinex function below */
-  css:`/* kinex.js: paste this css */
+
+css:`/* kinex.js: paste this css */
 .kx-tx-wave{--kx-size:2.4rem;--kx-fg:#f5f5f7;--kx-lift:-.42em;display:inline-block;white-space:pre;font-family:inherit;font-weight:800;font-size:var(--kx-size);line-height:1.2;color:var(--kx-fg);cursor:default;outline:none}
 .kx-wv{display:inline-block;animation:kx-wave .62s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes kx-wave{0%,100%{transform:none}45%{transform:translateY(var(--kx-lift)) rotate(-7deg)}}
