@@ -11,7 +11,7 @@ const kxScramble=el=>{ /* kinex.js runtime: key 'scramble-text' */
   el.addEventListener('focus',()=>el.dispatchEvent(new PointerEvent('pointerenter')))};
 const COMPONENT={
  'scramble-text':{name:'Scramble',hint:'Hover to decode it',desc:'Letters shuffle through noise and lock in from left to right.',cat:'Text Effects',featured:true,tag:'span',label:'DECRYPTING',inner:'DECRYPTING',
-  /* kinex.js: paste the css AND the kinex function below */
+ 
   css:`/* kinex.js: paste this css */
 .kx-tx-scramble{--kx-size:1.7rem;--kx-fg:#30d158;--kx-cursor:#30d158;display:inline-block;white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;font-size:var(--kx-size);line-height:1.3;letter-spacing:.06em;color:var(--kx-fg);cursor:default;outline:none}
 .kx-tx-scramble::after{content:'';display:inline-block;width:.5em;height:1em;margin-left:.14em;vertical-align:-.14em;background:var(--kx-cursor);animation:kx-caret 1.05s steps(1) infinite}
