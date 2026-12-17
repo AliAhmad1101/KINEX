@@ -1,6 +1,6 @@
 const COMPONENT={
  'liquid-text':{name:'Liquid Fill',hint:'Hover to fill the outline',desc:'An outlined word that floods with colour from the bottom up.',cat:'Text Effects',featured:true,tag:'span',label:'Liquid',inner:'Liquid',
-  /* kinex.js: paste the css below; no JS needed */
+  
   css:`/* kinex.js: paste this css */
 .kx-tx-liquid{--kx-size:2.4rem;--kx-line:#f5f5f7;--kx-fill:#30d158;--kx-speed:.72s;display:inline-block;font-family:inherit;font-weight:800;font-size:var(--kx-size);line-height:1.15;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px var(--kx-line);background:linear-gradient(var(--kx-fill),var(--kx-fill)) no-repeat 0 100%/100% 0;-webkit-background-clip:text;background-clip:text;transition:background-size var(--kx-speed) cubic-bezier(.2,.9,.3,1);cursor:default;outline:none}
 .kx-tx-liquid:hover,.kx-tx-liquid:focus-visible{background-size:100% 100%}
