@@ -11,7 +11,7 @@ const kxFlap=el=>{ /* kinex.js runtime: key 'flap-text' */
   el.addEventListener('focus',()=>el.dispatchEvent(new PointerEvent('pointerenter')))};
 const COMPONENT={
  'flap-text':{name:'Split Flap',hint:'Hover to flip the board',desc:'Departure-board letters flip one after another, then settle.',cat:'Text Effects',tag:'span',label:'Departures',inner:'Departures',
-  /* kinex.js: paste the css AND the kinex function below */
+  
   css:`/* kinex.js: paste this css */
 .kx-tx-flap{--kx-size:2.1rem;--kx-fg:#f5f5f7;--kx-cell:#ffffff10;display:inline-flex;gap:.08em;white-space:pre;font-family:inherit;font-weight:800;font-size:var(--kx-size);line-height:1;color:var(--kx-fg);perspective:600px;cursor:default;outline:none}
 .kx-flap{display:inline-block;padding:.1em .14em;border-radius:5px;background:var(--kx-cell);box-shadow:inset 0 1px 0 #ffffff1a,inset 0 -1px 0 #000000a6;transform-origin:50% 50%;transition:transform .16s ease-in,background .16s}
