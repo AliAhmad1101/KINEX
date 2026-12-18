@@ -165,11 +165,49 @@ on: (el) => {
   document.documentElement.addEventListener("pointerleave", onLeave);
 },
 groups:[
-  {title:"Colors",controls:[{type:"color",var:"--kx-noise-bg",label:"Background"},{type:"color",var:"--kx-noise-accent",label:"Accent Color"},{type:"color",var:"--kx-noise-light",label:"Light Color"},{type:"color",var:"--kx-noise-deep",label:"Deep Color"}]},
-  {title:"Gradient",controls:[{type:"range",var:"--kx-noise-accent-intensity",label:"Accent Intensity",min:0,max:60,step:1,unit:"%"},{type:"range",var:"--kx-noise-light-intensity",label:"Light Intensity",min:0,max:40,step:1,unit:"%"},{type:"range",var:"--kx-noise-deep-intensity",label:"Deep Intensity",min:0,max:100,step:1,unit:"%"},{type:"range",var:"--kx-noise-blur",label:"Gradient Blur",min:0,max:120,step:2,unit:"px"}]},
-  {title:"Noise",controls:[{type:"range",var:"--kx-noise-opacity",label:"Noise Opacity",min:0,max:0.5,step:0.01},{type:"range",var:"--kx-noise-size",label:"Grain Size",min:3,max:16,step:1,unit:"px"},{type:"range",var:"--kx-noise-speed",label:"Grain Speed",min:0.4,max:4,step:0.1,unit:"s"}]},
-  {title:"Interaction",controls:[{type:"range",var:"--kx-noise-parallax",label:"Parallax Strength",min:0,max:100,step:2,unit:"px"},{type:"range",var:"--kx-noise-spot-intensity",label:"Spotlight Intensity",min:0,max:30,step:1,unit:"%"},{type:"range",var:"--kx-noise-follow",label:"Follow Smoothness",min:0.2,max:3,step:0.1,unit:"s"}]},
-  {title:"Motion",controls:[{type:"range",var:"--kx-noise-speed-drift",label:"Gradient Animation",min:5,max:40,step:1,unit:"s"}]}
-],
-};
+{
+    g:"Colors",
+    f:[
+        {t:"color",v:"--kx-noise-bg",l:"Background",d:"#050506"},
+        {t:"color",v:"--kx-noise-accent",l:"Accent Color",d:"#30D158"},
+        {t:"color",v:"--kx-noise-light",l:"Light Color",d:"#8AFFC1"},
+        {t:"color",v:"--kx-noise-deep",l:"Deep Color",d:"#0B3D1E"}
+    ]
+},
+
+{
+    g:"Gradient",
+    f:[
+        {t:"range",v:"--kx-noise-accent-intensity",l:"Accent Intensity",d:24,min:0,max:60,step:1,u:"%"},
+        {t:"range",v:"--kx-noise-light-intensity",l:"Light Intensity",d:16,min:0,max:40,step:1,u:"%"},
+        {t:"range",v:"--kx-noise-deep-intensity",l:"Deep Intensity",d:65,min:0,max:100,step:1,u:"%"},
+        {t:"range",v:"--kx-noise-blur",l:"Gradient Blur",d:48,min:0,max:120,step:2,u:"px"}
+    ]
+},
+
+{
+    g:"Noise",
+    f:[
+        {t:"range",v:"--kx-noise-opacity",l:"Noise Opacity",d:0.08,min:0,max:0.5,step:0.01},
+        {t:"range",v:"--kx-noise-size",l:"Grain Size",d:8,min:3,max:16,step:1,u:"px"},
+        {t:"range",v:"--kx-noise-speed",l:"Grain Speed",d:1.5,min:0.4,max:4,step:0.1,u:"s"}
+    ]
+},
+
+{
+    g:"Interaction",
+    f:[
+        {t:"range",v:"--kx-noise-parallax",l:"Parallax Strength",d:40,min:0,max:100,step:2,u:"px"},
+        {t:"range",v:"--kx-noise-spot-intensity",l:"Spotlight Intensity",d:12,min:0,max:30,step:1,u:"%"},
+        {t:"range",v:"--kx-noise-follow",l:"Follow Smoothness",d:0.6,min:0.2,max:3,step:0.1,u:"s"}
+    ]
+},
+
+{
+    g:"Motion",
+    f:[
+        {t:"range",v:"--kx-noise-speed-drift",l:"Gradient Animation",d:18,min:5,max:40,step:1,u:"s"}
+    ]
+}
+],};
 
