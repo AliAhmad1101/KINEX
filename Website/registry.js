@@ -2560,6 +2560,227 @@ groups:[
         }
     ]
 },],},
+'Sunset-gradient-bg':{name:"Sunset Gradient Background",
+desc:"A beautiful sunset gradient background for your webpage",
+cat:"Backgrounds",
+
+html:`<div class="kx-sunset" data-kx="sunset-gradient-bg"></div>`,
+css:`
+@property --kx-nx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;}@property --kx-ny {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;}
+.kx-sunset {
+  /* Colors */
+  --kx-sunset-bg: #050706;
+  --kx-sunset-accent: #30d158;
+  --kx-sunset-warm: #ffb27a;
+  --kx-sunset-dusk: #4a3a8c;
+  /* Horizon */
+  --kx-sunset-horizon: 62%;
+  --kx-sunset-sun-size: 34%;
+  --kx-sunset-sun-opacity: 0.55;
+  --kx-sunset-warm-intensity: 26%;
+  --kx-sunset-dusk-intensity: 22%;
+  --kx-sunset-accent-intensity: 20%;
+  --kx-sunset-blur: 24px;
+  /* Atmosphere */
+  --kx-sunset-haze: 0.8;
+  --kx-sunset-vignette: 90%;
+  --kx-sunset-grain: 0.05;
+  /* Motion */
+  --kx-sunset-speed: 18s;
+  --kx-sunset-breathe: 1.07;
+  --kx-sunset-min-opacity: 0.7;
+  /* Interaction */
+  --kx-sunset-parallax: 36px;
+  --kx-sunset-follow: 1.4s;
+  --kx-sunset-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--kx-sunset-bg) 0%,
+      color-mix(in srgb, var(--kx-sunset-dusk) var(--kx-sunset-dusk-intensity), var(--kx-sunset-bg)) 38%,
+      color-mix(in srgb, var(--kx-sunset-warm) calc(var(--kx-sunset-warm-intensity) * 0.5), var(--kx-sunset-bg)) var(--kx-sunset-horizon),
+      var(--kx-sunset-bg) 100%
+    );
+  transition:
+    --kx-nx var(--kx-sunset-follow) var(--kx-sunset-ease),
+    --kx-ny var(--kx-sunset-follow) var(--kx-sunset-ease);
+}
+/* Sun glow + horizon haze */
+.kx-sunset::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse var(--kx-sunset-sun-size) calc(var(--kx-sunset-sun-size) * 0.8) at 50% var(--kx-sunset-horizon),
+      color-mix(in srgb, var(--kx-sunset-warm) calc(var(--kx-sunset-sun-opacity) * 100%), transparent),
+      color-mix(in srgb, var(--kx-sunset-warm) var(--kx-sunset-warm-intensity), transparent) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 90% 22% at 50% var(--kx-sunset-horizon),
+      color-mix(in srgb, var(--kx-sunset-warm) calc(var(--kx-sunset-haze) * 30%), transparent),
+      transparent 100%
+    );
+  filter: blur(var(--kx-sunset-blur));
+  transform-origin: 50% var(--kx-sunset-horizon);
+  translate:
+    calc((var(--kx-nx) - 0.5) * var(--kx-sunset-parallax))
+    calc((var(--kx-ny) - 0.5) * var(--kx-sunset-parallax) * 0.4);
+  animation: kx-sunset-breathe var(--kx-sunset-speed) ease-in-out infinite alternate;
+  will-change: transform, translate, opacity;
+}
+
+/* KINEX green accent from below + vignette + faint grain */
+.kx-sunset::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 38% at 50% 108%,
+      color-mix(in srgb, var(--kx-sunset-accent) var(--kx-sunset-accent-intensity), transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 48%,
+      var(--kx-sunset-bg) var(--kx-sunset-vignette)
+    ),
+    repeating-conic-gradient(
+      rgb(255 255 255 / var(--kx-sunset-grain)) 0% 25%,
+      transparent 0% 50%
+    ) 0 0 / 3px 3px;
+  translate:
+    calc((var(--kx-nx) - 0.5) * var(--kx-sunset-parallax) * -0.5)
+    0;
+}
+
+/* Content placed inside the component stays above the effect */
+.kx-sunset > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes kx-sunset-breathe {
+  from {
+    opacity: var(--kx-sunset-min-opacity);
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(var(--kx-sunset-breathe));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-sunset {
+    --kx-sunset-follow: 0.2s;
+  }
+
+  .kx-sunset::before {
+    animation: none;
+  }
+}
+`,
+on:(el)=>{
+  const clamp = (v) => Math.min(Math.max(v, 0), 1);
+
+  const set = (x, y) => {
+    el.style.setProperty("--kx-nx", x);
+    el.style.setProperty("--kx-ny", y);
+  };
+
+  const onMove = (e) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    set(
+      clamp((e.clientX - r.left) / r.width).toFixed(3),
+      clamp((e.clientY - r.top) / r.height).toFixed(3)
+    );
+  };
+
+  const onLeave = () => set(0.5, 0.5);
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+  document.documentElement.addEventListener("pointerleave", onLeave);},
+   groups:[
+{
+    g:"Colors",
+    f:[
+        {t:"color",v:"--kx-sunset-bg",l:"Background",d:"#050506"},
+        {t:"color",v:"--kx-sunset-accent",l:"Accent Color",d:"#30D158"},
+        {t:"color",v:"--kx-sunset-warm",l:"Warm Color",d:"#FF8A3D"},
+        {t:"color",v:"--kx-sunset-dusk",l:"Dusk Color",d:"#6B4EFF"}
+    ]
+},
+
+{
+    g:"Horizon",
+    f:[
+        {t:"range",v:"--kx-sunset-horizon",l:"Horizon Position",d:68,min:30,max:90,step:1,u:"%"},
+        {t:"range",v:"--kx-sunset-sun-size",l:"Sun Size",d:36,min:15,max:70,step:1,u:"%"},
+        {t:"range",v:"--kx-sunset-sun-opacity",l:"Sun Opacity",d:0.8,min:0,max:1,step:0.05},
+        {t:"range",v:"--kx-sunset-blur",l:"Glow Blur",d:36,min:0,max:80,step:2,u:"px"}
+    ]
+},
+
+{
+    g:"Glow",
+    f:[
+        {t:"range",v:"--kx-sunset-warm-intensity",l:"Warm Intensity",d:32,min:0,max:60,step:1,u:"%"},
+        {t:"range",v:"--kx-sunset-dusk-intensity",l:"Dusk Intensity",d:24,min:0,max:60,step:1,u:"%"},
+        {t:"range",v:"--kx-sunset-accent-intensity",l:"Accent Intensity",d:18,min:0,max:60,step:1,u:"%"}
+    ]
+},
+
+{
+    g:"Atmosphere",
+    f:[
+        {t:"range",v:"--kx-sunset-haze",l:"Haze",d:1,min:0,max:2,step:0.05},
+        {t:"range",v:"--kx-sunset-vignette",l:"Vignette",d:90,min:60,max:120,step:1,u:"%"},
+        {t:"range",v:"--kx-sunset-grain",l:"Grain",d:0.05,min:0,max:0.2,step:0.01}
+    ]
+},
+
+{
+    g:"Interaction",
+    f:[
+        {t:"range",v:"--kx-sunset-parallax",l:"Parallax Strength",d:40,min:0,max:100,step:2,u:"px"},
+        {t:"range",v:"--kx-sunset-follow",l:"Follow Smoothness",d:0.6,min:0.2,max:3,step:0.1,u:"s"}
+    ]
+},
+
+{
+    g:"Motion",
+    f:[
+        {t:"range",v:"--kx-sunset-speed",l:"Glow Animation",d:18,min:5,max:40,step:1,u:"s"},
+        {t:"range",v:"--kx-sunset-breathe",l:"Breathe Scale",d:1.08,min:1,max:1.3,step:0.01},
+        {t:"range",v:"--kx-sunset-min-opacity",l:"Minimum Opacity",d:0.65,min:0.2,max:1,step:0.05}
+    ]
+}
+],},
+
+
+
+
+
+
 
 
 
