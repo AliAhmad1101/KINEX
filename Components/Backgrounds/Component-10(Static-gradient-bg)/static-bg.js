@@ -71,32 +71,32 @@ on:(el)=>{
 
 groups:[
 {
-    title:"Colors",
-    controls:[
-        { type:"color", var:"--kx-static-bg", label:"Background" },
-        { type:"color", var:"--kx-static-accent", label:"Accent Color" },
-        { type:"color", var:"--kx-static-deep", label:"Deep Color" }
+    g:"Colors",
+    f:[
+        {t:"color",v:"--kx-static-bg",l:"Background",d:"#050506"},
+        {t:"color",v:"--kx-static-accent",l:"Accent Color",d:"#30D158"},
+        {t:"color",v:"--kx-static-deep",l:"Deep Color",d:"#0B3D1E"}
     ]
 },
+
 {
-    title:"Rays",
-    controls:[
-        { type:"range", var:"--kx-static-angle", label:"Ray Angle", min:100, max:170, step:1, unit:"deg" },
-        { type:"range", var:"--kx-static-ray-intensity", label:"Main Ray", min:0, max:70, step:1, unit:"%" },
-        { type:"range", var:"--kx-static-ray-2-intensity", label:"Second Ray", min:0, max:70, step:1, unit:"%" },
-        { type:"range", var:"--kx-static-blur", label:"Ray Blur", min:0, max:100, step:2, unit:"px" },
-        { type:"range", var:"--kx-static-opacity", label:"Opacity", min:0.2, max:1, step:0.05 }
+    g:"Rays",
+    f:[
+        {t:"range",v:"--kx-static-angle",l:"Ray Angle",d:135,min:100,max:170,step:1,u:"deg"},
+        {t:"range",v:"--kx-static-ray-intensity",l:"Main Ray",d:32,min:0,max:70,step:1,u:"%"},
+        {t:"range",v:"--kx-static-ray-2-intensity",l:"Second Ray",d:18,min:0,max:70,step:1,u:"%"},
+        {t:"range",v:"--kx-static-blur",l:"Ray Blur",d:36,min:0,max:100,step:2,u:"px"},
+        {t:"range",v:"--kx-static-opacity",l:"Opacity",d:0.85,min:0.2,max:1,step:0.05}
     ]
 },
+
 {
-    title:"Glow",
-    controls:[
-        { type:"range", var:"--kx-static-intensity", label:"Corner Glow", min:0, max:90, step:1, unit:"%" },
-        { type:"range", var:"--kx-static-glow-size", label:"Glow Size", min:20, max:100, step:1, unit:"%" },
-        { type:"range", var:"--kx-static-fade", label:"Bottom Fade", min:40, max:100, step:1, unit:"%" },
-        { type:"range", var:"--kx-static-vignette", label:"Vignette", min:60, max:130, step:1, unit:"%" }
+    g:"Glow",
+    f:[
+        {t:"range",v:"--kx-static-intensity",l:"Corner Glow",d:30,min:0,max:90,step:1,u:"%"},
+        {t:"range",v:"--kx-static-glow-size",l:"Glow Size",d:60,min:20,max:100,step:1,u:"%"},
+        {t:"range",v:"--kx-static-fade",l:"Bottom Fade",d:75,min:40,max:100,step:1,u:"%"},
+        {t:"range",v:"--kx-static-vignette",l:"Vignette",d:90,min:60,max:130,step:1,u:"%"}
     ]
 }
-]};
-
-
+]}
