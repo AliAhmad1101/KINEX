@@ -2073,10 +2073,13 @@ groups:[
 desc:"A beautiful liquid glass background effect with customizable properties and mouse interaction.",
 cat:"Backgrounds",
 
-html:`<div class="kx-liquidglass__scene"></div>
-
-<div class="kx-liquidglass__lens">
+html:`
+<div class="kx-liquidglass" data-kx="liquidglass-bg">
     <div class="kx-liquidglass__scene"></div>
+
+    <div class="kx-liquidglass__lens">
+        <div class="kx-liquidglass__scene"></div>
+    </div>
 </div>`,
 
 css:`@property --kx-x {
@@ -2404,45 +2407,44 @@ on:(el)=> {
   window.addEventListener("pointermove", onMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", rest);
 },
-
 groups:[
 {
-    title:"Glass Lens",
-
-    controls:[
+    g:"Glass Lens",
+    f:[
         {
-            type:"range",
-            var:"--kx-liquidglass-lens-size",
-            label:"Lens Size",
+            t:"range",
+            v:"--kx-liquidglass-lens-size",
+            l:"Lens Size",
+            d:180,
             min:100,
             max:350,
             step:10,
-            unit:"px"
+            u:"px"
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-zoom",
-            label:"Magnification",
+            t:"range",
+            v:"--kx-liquidglass-zoom",
+            l:"Magnification",
+            d:1.45,
             min:1,
             max:2,
             step:0.05
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-blur",
-            label:"Lens Blur",
+            t:"range",
+            v:"--kx-liquidglass-blur",
+            l:"Lens Blur",
+            d:8,
             min:0,
             max:20,
             step:1,
-            unit:"px"
+            u:"px"
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-opacity",
-            label:"Glass Opacity",
+            t:"range",
+            v:"--kx-liquidglass-opacity",
+            l:"Glass Opacity",
+            d:0.12,
             min:0,
             max:0.2,
             step:0.01
@@ -2451,114 +2453,114 @@ groups:[
 },
 
 {
-    title:"Glow",
-
-    controls:[
+    g:"Glow",
+    f:[
         {
-            type:"color",
-            var:"--kx-liquidglass-accent",
-            label:"Accent Color"
+            t:"color",
+            v:"--kx-liquidglass-accent",
+            l:"Accent Color",
+            d:"#30D158"
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-glow",
-            label:"Ambient Glow",
+            t:"range",
+            v:"--kx-liquidglass-glow",
+            l:"Ambient Glow",
+            d:20,
             min:0,
             max:40,
             step:1,
-            unit:"%"
+            u:"%"
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-lens-glow",
-            label:"Lens Glow",
+            t:"range",
+            v:"--kx-liquidglass-lens-glow",
+            l:"Lens Glow",
+            d:40,
             min:0,
             max:80,
             step:1,
-            unit:"%"
+            u:"%"
         }
     ]
 },
 
 {
-    title:"Grid",
-
-    controls:[
+    g:"Grid",
+    f:[
         {
-            type:"range",
-            var:"--kx-liquidglass-grid-opacity",
-            label:"Grid Opacity",
+            t:"range",
+            v:"--kx-liquidglass-grid-opacity",
+            l:"Grid Opacity",
+            d:0.05,
             min:0,
             max:0.15,
             step:0.01
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-grid-accent",
-            label:"Grid Accent",
+            t:"range",
+            v:"--kx-liquidglass-grid-accent",
+            l:"Grid Accent",
+            d:20,
             min:0,
             max:50,
             step:1,
-            unit:"%"
+            u:"%"
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-cell",
-            label:"Grid Size",
+            t:"range",
+            v:"--kx-liquidglass-cell",
+            l:"Grid Size",
+            d:48,
             min:24,
             max:120,
             step:4,
-            unit:"px"
+            u:"px"
         }
     ]
 },
 
 {
-    title:"Interaction",
-
-    controls:[
+    g:"Interaction",
+    f:[
         {
-            type:"range",
-            var:"--kx-liquidglass-strength",
-            label:"Movement Strength",
+            t:"range",
+            v:"--kx-liquidglass-strength",
+            l:"Movement Strength",
+            d:40,
             min:0,
             max:100,
             step:5,
-            unit:"px"
+            u:"px"
         },
-
         {
-            type:"range",
-            var:"--kx-liquidglass-follow",
-            label:"Follow Speed",
+            t:"range",
+            v:"--kx-liquidglass-follow",
+            l:"Follow Speed",
+            d:0.5,
             min:0.1,
             max:1,
             step:0.05,
-            unit:"s"
+            u:"s"
         }
     ]
 },
 
 {
-    title:"Motion",
-
-    controls:[
+    g:"Motion",
+    f:[
         {
-            type:"range",
-            var:"--kx-liquidglass-speed",
-            label:"Glow Animation",
+            t:"range",
+            v:"--kx-liquidglass-speed",
+            l:"Glow Animation",
+            d:20,
             min:5,
             max:40,
             step:1,
-            unit:"s"
+            u:"s"
         }
     ]
-}
-]},
+},],},
+
 
 
 
