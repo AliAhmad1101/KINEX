@@ -1,7 +1,4 @@
-/* KINEX.js component — Arc (id: arc-loader)
-   A minimal masked arc that sweeps around with a faint neon bloom.
-   Load kinex.js from the CDN and use: <div data-kinex="arc-loader">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const COMPONENT={
  'arc-loader':{name:'Arc',hint:'Pure CSS, always running',desc:'A minimal masked arc that sweeps around with a faint neon bloom.',cat:'Loaders',
   inner:'',
