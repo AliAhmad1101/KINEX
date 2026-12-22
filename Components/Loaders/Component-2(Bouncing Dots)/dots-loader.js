@@ -1,7 +1,4 @@
-/* KINEX.js component — Bouncing Dots (id: dots-loader)
-   Three dots that hop in sequence with a soft fade.
-   Load kinex.js from the CDN and use: <div data-kinex="dots-loader">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const COMPONENT={
  'dots-loader':{name:'Bouncing Dots',hint:'Pure CSS, always running',desc:'Three dots that hop in sequence with a soft fade.',cat:'Loaders',
   inner:'<i></i>\n  <i></i>\n  <i></i>',
