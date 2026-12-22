@@ -2,7 +2,7 @@
 const COMPONENT={
  'dots-loader':{name:'Bouncing Dots',hint:'Pure CSS, always running',desc:'Three dots that hop in sequence with a soft fade.',cat:'Loaders',
   inner:'<i></i>\n  <i></i>\n  <i></i>',
-  /* kinex.js: paste the css below; no JS needed */
+
   css:`/* kinex.js: paste this css */
 .kx-dots{--kx-size:9px;--kx-gap:.42rem;--kx-accent:#30d158;--kx-speed:1.15s;display:inline-flex;align-items:center;gap:var(--kx-gap)}
 .kx-dots i{display:block;width:var(--kx-size);height:var(--kx-size);border-radius:50%;background:var(--kx-accent);animation:kx-dots-b var(--kx-speed) ease-in-out infinite}
