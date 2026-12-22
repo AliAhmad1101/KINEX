@@ -1,7 +1,4 @@
-/* KINEX.js component — Ripple (id: ripple-loader)
-   Rings expanding from a glowing core, fading as they grow.
-   Load kinex.js from the CDN and use: <div data-kinex="ripple-loader">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const COMPONENT={
  'ripple-loader':{name:'Ripple',hint:'Pure CSS, always running',desc:'Rings expanding from a glowing core, fading as they grow.',cat:'Loaders',
   inner:'<i></i>\n  <i></i>\n  <i></i>',
