@@ -2,7 +2,7 @@
 const COMPONENT={
  'ripple-loader':{name:'Ripple',hint:'Pure CSS, always running',desc:'Rings expanding from a glowing core, fading as they grow.',cat:'Loaders',
   inner:'<i></i>\n  <i></i>\n  <i></i>',
-  /* kinex.js: paste the css below; no JS needed */
+
   css:`/* kinex.js: paste this css */
 .kx-rp{--kx-size:64px;--kx-accent:#30d158;--kx-speed:2.4s;position:relative;display:inline-grid;place-items:center;width:var(--kx-size);height:var(--kx-size)}
 .kx-rp i{position:absolute;width:100%;height:100%;border-radius:50%;border:1.5px solid var(--kx-accent);opacity:0;animation:kx-rp-pulse var(--kx-speed) cubic-bezier(.2,.7,.3,1) infinite}
