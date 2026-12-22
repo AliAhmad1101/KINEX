@@ -2,7 +2,7 @@
 const COMPONENT={
  'skeleton-loader':{name:'Skeleton',hint:'Pure CSS, always running',desc:'A content placeholder whose surfaces catch a slow diagonal light sweep.',cat:'Loaders',
   inner:'<i class="kx-sk-thumb"></i>\n  <div class="kx-sk-lines"><i></i><i></i><i></i></div>',
-  /* kinex.js: paste the css below; no JS needed */
+ 
   css:`/* kinex.js: paste this css */
 .kx-sk{--kx-bg:#0f0f15;--kx-sh:#1c1c25;--kx-hi:#2a2a37;--kx-radius:16px;--kx-speed:1.5s;display:flex;gap:1rem;box-sizing:border-box;width:100%;max-width:340px;padding:1rem;border-radius:var(--kx-radius);background:var(--kx-bg);border:1px solid #ffffff0f;font-family:inherit}
 .kx-sk i{display:block;border-radius:8px;background:linear-gradient(100deg,var(--kx-sh) 28%,var(--kx-hi) 50%,var(--kx-sh) 72%) 0 0/220% 100%;animation:kx-sk-sweep var(--kx-speed) linear infinite}
