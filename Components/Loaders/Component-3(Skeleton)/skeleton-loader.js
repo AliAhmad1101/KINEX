@@ -1,7 +1,4 @@
-/* KINEX.js component — Skeleton (id: skeleton-loader)
-   A content placeholder whose surfaces catch a slow diagonal light sweep.
-   Load kinex.js from the CDN and use: <div data-kinex="skeleton-loader">
-   This is the registry entry: css + markup + groups, and on() when the component needs JS. */
+
 const COMPONENT={
  'skeleton-loader':{name:'Skeleton',hint:'Pure CSS, always running',desc:'A content placeholder whose surfaces catch a slow diagonal light sweep.',cat:'Loaders',
   inner:'<i class="kx-sk-thumb"></i>\n  <div class="kx-sk-lines"><i></i><i></i><i></i></div>',
