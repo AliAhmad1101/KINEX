@@ -1618,6 +1618,8 @@ mask-composite:intersect}
 
 /* Content placed inside the component stays above the effect */
 .kx-static > * { position: relative; z-index: 2; }
+/* ───────────── Carousels ───────────── */
+
 
 /* ───────────── loaders ───────────── */
 .kx-arc{--kx-size:54px;--kx-accent:#30d158;--kx-speed:1.05s;display:inline-block;width:var(--kx-size);height:var(--kx-size);border-radius:50%;background:conic-gradient(from 0deg,#0000 0 58%,var(--kx-accent) 96% 100%);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3.5px));animation:kx-arc-spin var(--kx-speed) cubic-bezier(.55,.15,.45,.85) infinite;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--kx-accent) 45%,transparent))}
@@ -1642,6 +1644,7 @@ mask-composite:intersect}
 .kx-rp i:nth-child(3){animation-delay:calc(var(--kx-speed)/3*2)}
 .kx-rp::after{content:'';width:18%;height:18%;border-radius:50%;background:var(--kx-accent);box-shadow:0 0 14px color-mix(in srgb,var(--kx-accent) 65%,transparent)}
 @keyframes kx-rp-pulse{0%{transform:scale(.15);opacity:0}28%{opacity:.9}100%{transform:scale(1);opacity:0}}` }));
+
 
   // flip-card: the user's own <div data-front> and <div data-back> become the two faces
   const flip = el => {
@@ -2131,12 +2134,19 @@ mask-composite:intersect}
     ["kx-static"],
     () => {}
 ],
+/* carousels */
+'scroll-wheel-carousel': [["kx-carousel--wheel"], null],
+'marquee-carousel': [["kx-mq-carousel"], null],
+'card-fan-carousel': [["kx-cf-carousel"], null],
+'tilted-grid-carousel': [["kx-tg-carousel"], null],
+'curved-arc-carousel': [["kx-ca-carousel"], null],
 
     /* loaders */
     'arc-loader': [["kx-arc"], null],
     'dots-loader': [["kx-dots"], null],
     'skeleton-loader': [["kx-sk"], null],
     'ripple-loader': [["kx-rp"], null]
+    
   };
 
   const build = {
