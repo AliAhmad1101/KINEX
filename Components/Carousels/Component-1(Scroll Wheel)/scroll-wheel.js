@@ -391,38 +391,26 @@ groups:[
 {
 g:"Appearance",
 f:[
-{t:"color",v:"--kx-accent",l:"Accent"},
-{t:"color",v:"--kx-bg",l:"Background"},
-{t:"color",v:"--kx-text",l:"Text"},
-{t:"range",v:"--kx-radius",l:"Radius",min:0,max:40,step:1,u:"px"},
-{t:"range",v:"--kx-height",l:"Height",min:360,max:720,step:10,u:"px"}
+{t:"color",v:"--kx-accent",l:"Accent",d:"#7c6cff"},
+{t:"color",v:"--kx-bg",l:"Background",d:"#0b0b0d"},
+{t:"color",v:"--kx-text",l:"Text",d:"#ededf0"},
+{t:"range",v:"--kx-radius",l:"Radius",d:18,min:0,max:40,step:1,u:"px"},
+{t:"range",v:"--kx-height",l:"Height",d:480,min:360,max:720,step:10,u:"px"}
 ]
 },
 {
 g:"Wheel",
 f:[
-{t:"range",v:"--kx-curve",l:"Curve",min:160,max:420,step:10,u:"px"},
-{t:"range",v:"--kx-step",l:"Spacing",min:10,max:22,step:1,u:"deg"},
-{t:"range",v:"--kx-tilt",l:"Tilt",min:0,max:1.5,step:0.1},
-{t:"range",v:"--kx-scale",l:"Shrink",min:0,max:0.15,step:0.01},
-{t:"range",v:"--kx-opacity",l:"Fade",min:0.05,max:0.4,step:0.01},
-{t:"range",v:"--kx-blur",l:"Blur",min:0,max:4,step:0.2,u:"px"},
-{t:"range",v:"--kx-speed",l:"Speed",min:150,max:1200,step:50,u:"ms"}
+{t:"range",v:"--kx-curve",l:"Curve",d:260,min:160,max:420,step:10,u:"px"},
+{t:"range",v:"--kx-step",l:"Spacing",d:14,min:10,max:22,step:1,u:"deg"},
+{t:"range",v:"--kx-tilt",l:"Tilt",d:7,min:0,max:1.5,step:0.1},
+{t:"range",v:"--kx-scale",l:"Shrink",d:.07,min:0,max:0.15,step:0.01},
+{t:"range",v:"--kx-opacity",l:"Fade",d:.22,min:0.05,max:0.4,step:0.01},
+{t:"range",v:"--kx-blur",l:"Blur",d:1.2,min:0,max:4,step:0.2,u:"px"},
+{t:"range",v:"--kx-speed",l:"Speed",d:600,min:150,max:1200,step:50,u:"ms"}
 ]
 }
 ],
 
 };
-// ---------- TEMP LOADER (Testing Only) ----------
 
-const style = document.createElement("style");
-style.textContent = COMPONENT.css;
-document.head.appendChild(style);
-
-document.querySelectorAll("[data-kinex]").forEach(el => {
-
-    el.innerHTML = COMPONENT.html;
-
-    COMPONENT.on(el);
-
-});
