@@ -77,16 +77,7 @@ css:`
   opacity:0;
   border-radius:inherit;
 }
-.kx-carousel--fabric .kx-pin{
-  position:absolute;
-  top:calc(var(--kx-pin,8px) / -2);
-  left:calc(50% - var(--kx-pin,8px) / 2);
-  width:var(--kx-pin,8px);
-  height:var(--kx-pin,8px);
-  border-radius:50%;
-  background:var(--_accent);
-  box-shadow:0 2px 6px rgba(0,0,0,.5);
-}
+
 .kx-carousel--fabric .kx-carousel__caption{
   position:absolute;
   left:16px;
@@ -394,7 +385,6 @@ f:[
 g:"Fabric",
 f:[
 {t:"range",v:"--kx-hang",l:"Hang Tilt",d:3,min:0,max:8,step:0.5},
-{t:"range",v:"--kx-pin",l:"Pin Size",d:8,min:0,max:16,step:1,u:"px"},
 {t:"range",v:"--kx-wind",l:"Breeze",d:3,min:0,max:12,step:0.5},
 {t:"range",v:"--kx-flow",l:"Drag Ripple",d:1,min:0,max:2.5,step:0.1},
 {t:"range",v:"--kx-tension",l:"Tension",d:0.22,min:0.05,max:0.4,step:0.01},
