@@ -2138,10 +2138,13 @@ mask-composite:intersect}
 'scroll-wheel-carousel': [["kx-carousel--wheel"], null],
 'marquee-carousel': [["kx-mq-carousel"], null],
 'card-fan-carousel': [["kx-cf-carousel"], null],
-'tilted-grid-carousel': [["kx-tg-carousel"], null],
+'box-carousel': [["kx-box-carousel"], null],
 'orbit-index-carousel': [["kx-oi-carousel"], null],
 'logo-marquee-carousel':[["kx-mq-carousel"], null],  
-'horizon-reel-carousel':[["kx-hr-carousel"],null],
+'horizon-reel-carousel':[["kx-hr-carousel"], null],
+'fabric-flow-carousel':[["kx-ff-carousel"], null],
+'orbit-ring-carousel':[["kx-or-carousel"], null],
+'morph-gallery-carousel':[["kx-morph-carousel"],null],
  
       /* loaders */
     'arc-loader': [["kx-arc"], null],
