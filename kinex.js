@@ -2139,7 +2139,7 @@ mask-composite:intersect}
 'marquee-carousel': [["kx-mq-carousel"], null],
 'card-fan-carousel': [["kx-cf-carousel"], null],
 'tilted-grid-carousel': [["kx-tg-carousel"], null],
-'curved-arc-carousel': [["kx-ca-carousel"], null],
+'orbit-index-carousel': [["kx-oi-carousel"], null],
 'logo-marquee-carousel':[["kx-mq-carousel"], null],  
 'horizon-reel-carousel':[["kx-hr-carousel"],null],
  
