@@ -2140,8 +2140,10 @@ mask-composite:intersect}
 'card-fan-carousel': [["kx-cf-carousel"], null],
 'tilted-grid-carousel': [["kx-tg-carousel"], null],
 'curved-arc-carousel': [["kx-ca-carousel"], null],
-
-    /* loaders */
+'logo-marquee-carousel':[["kx-mq-carousel"], null],  
+'horizon-reel-carousel':[["kx-hr-carousel"],null],
+ 
+      /* loaders */
     'arc-loader': [["kx-arc"], null],
     'dots-loader': [["kx-dots"], null],
     'skeleton-loader': [["kx-sk"], null],
