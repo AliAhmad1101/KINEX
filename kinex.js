@@ -1619,6 +1619,907 @@ mask-composite:intersect}
 /* Content placed inside the component stays above the effect */
 .kx-static > * { position: relative; z-index: 2; }
 /* ───────────── Carousels ───────────── */
+.kx-carousel--wheel{
+  --_accent:var(--kx-accent, #30D158);
+  --_bg:var(--kx-bg,#0b0b0d);
+  --_text:var(--kx-text,#ededf0);
+  --_radius:var(--kx-radius,18px);
+  --_speed:var(--kx-speed,600ms);
+  --_curve:var(--kx-curve,260px);
+  --_step:var(--kx-step,14deg);
+  --_tilt:var(--kx-tilt,.7);
+  --_scale:var(--kx-scale,.07);
+  --_opacity:var(--kx-opacity,.22);
+  --_blur:var(--kx-blur,1.2px);
+  --_shadow:var(--kx-shadow,0 30px 60px -20px rgba(0,0,0,.7));
+  --_ease:cubic-bezier(.22,1,.36,1);
+  --_pad:clamp(16px,5%,56px);
+
+  position:relative;
+  box-sizing:border-box;
+
+  width:100%;
+  height:100%;
+  min-height:var(--kx-height,480px);
+
+  overflow:hidden;
+  container-type:inline-size;
+
+  background:var(--_bg);
+  color:var(--_text);
+  border-radius:var(--_radius);
+  font-family:inherit;
+
+  user-select:none;
+  touch-action:pan-y;
+
+  cursor:grab;
+  outline:none;
+}
+.kx-carousel--wheel:focus-visible{box-shadow:inset 0 20px 50px rgba (0,0,0,.45)}
+.kx-carousel--wheel.is-dragging{cursor:grabbing;--_speed:0ms}
+.kx-carousel--wheel .kx-carousel__track{
+  position:absolute;
+  inset:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.kx-carousel--wheel .kx-carousel__item{--d:0;--ad:0;--_a:calc(var(--d) * var(--_step))}
+.kx-carousel--wheel .kx-carousel__caption{
+  position:absolute;
+  left:var(--_pad);
+  top:50%;
+  max-width:calc(52% - var(--_pad) - 24px);
+  height:48px;
+  margin:-24px 0 0;
+  padding:0 0 0 70px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  border:0;
+  background:none;
+  color:var(--_text);
+  font-family:inherit;
+  font-size:clamp(20px,5cqw,34px);
+  font-weight:500;
+  line-height:48px;
+  letter-spacing:-.02em;
+  cursor:pointer;
+  transform-origin:left center;
+  transform:
+    translate3d(calc((cos(var(--_a)) - 1) * var(--_curve)),calc(sin(var(--_a)) * var(--_curve)),0)
+    rotate(calc(var(--_a) * var(--_tilt)))
+    scale(calc(1 - min(var(--ad),4) * var(--_scale)));
+  :calc(1 - var(--ad) * var(--_opacity));
+  filter:blur(calc(var(--ad) * vopacityar(--_blur)));
+  transition:transform var(--_speed) var(--_ease),opacity var(--_speed) var(--_ease),filter var(--_speed) var(--_ease),color var(--_speed);
+}
+.kx-carousel--wheel .kx-carousel__caption::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:14px;
+  width:2px;
+  height:18px;
+  border-radius:3px;
+  background:var(--_accent);
+  transform:scaleY(0);
+  transition:transform var(--_speed) var(--_ease);
+}
+.kx-carousel--wheel .is-active .kx-carousel__caption{color:var(--_accent)}
+.kx-carousel--wheel .is-active .kx-carousel__caption::before{transform:scaleY(1)}
+.kx-carousel--wheel .is-hidden .kx-carousel__caption{visibility:hidden}
+.kx-carousel--wheel .kx-carousel__item img{
+  position:absolute;
+  right:clamp(16px,8%,120px);
+  top:10%;
+  width:min(48% - var(--_pad),340px);
+  height:80%;
+  object-fit:cover;
+  border-radius:var(--_radius);
+  box-shadow:var(--_shadow);
+  opacity:0;
+  transform:translate3d(0,calc(var(--d) * 24px),0) scale(.94);
+  pointer-events:none;
+  transition:transform var(--_speed) var(--_ease),opacity var(--_speed) var(--_ease);
+}
+.kx-carousel--wheel .kx-carousel__item.is-active img{opacity:1;transform:none}
+.kx-carousel--wheel .kx-carousel__prev,
+.kx-carousel--wheel .kx-carousel__next{
+  position:absolute;
+  bottom:16px;
+  left:var(--_pad);
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1px solid rgba(127,127,127,.25);
+  border-radius:50%;
+  background:var(--_bg);
+  color:var(--_text);
+  cursor:pointer;
+  transition:border-color .2s,opacity .2s;
+}
+.kx-carousel--wheel .kx-carousel__next{left:calc(var(--_pad) + 44px)}
+.kx-carousel--wheel .kx-carousel__prev::before,
+.kx-carousel--wheel .kx-carousel__next::before{
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  margin:auto;
+  border:solid currentColor;
+  border-width:1.5px 0 0 1.5px;
+  transform:translateY(2px) rotate(45deg);
+}
+.kx-carousel--wheel .kx-carousel__next::before{transform:translateY(-2px) rotate(225deg)}
+.kx-carousel--wheel button:hover{border-color:var(--_accent)}
+.kx-carousel--wheel button:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
+.kx-carousel--wheel button:disabled{opacity:.3;cursor:default}
+@media (prefers-reduced-motion:reduce){
+  .kx-carousel--wheel{--_speed:0ms!important}
+}
+  .kx-carousel--morph{--_accent:var(--kx-accent,#30D158);--_speed:var(--kx-speed,1200ms);--_auto:var(--kx-auto,5s);--_blur:var(--kx-blur,18px);--_ease:cubic-bezier(.4,0,.2,1);position:relative;box-sizing:border-box;width:100%;height:100%;min-height:var(--kx-height,600px);margin:auto;overflow:hidden;isolation:isolate;container-type:inline-size;background:var(--kx-bg,#0a0a0a);border-radius:var(--kx-radius,20px);user-select:none;touch-action:pan-y;outline:none}
+.kx-carousel--morph:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--morph .kx-carousel__track{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.kx-carousel--morph .kx-carousel__item{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.kx-carousel--morph .kx-carousel__item.is-previous{visibility:visible;z-index:1}
+.kx-carousel--morph .kx-carousel__item.is-active{visibility:visible;z-index:2;animation:kx-morph-in var(--_speed) var(--_ease) both}
+.kx-carousel--morph .kx-carousel__item.is-previous img{transform:scale(var(--kx-scale,1.1));filter:blur(var(--_blur))}
+.kx-carousel--morph .kx-carousel__item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform var(--_speed) var(--_ease),filter var(--_speed) var(--_ease);-webkit-user-drag:none}
+.kx-carousel--morph .kx-carousel__track::after{content:"";position:absolute;inset:55% 0 0;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.kx-carousel--morph button{padding:0;cursor:pointer}
+.kx-carousel--morph button:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
+.kx-carousel--morph .kx-carousel__prev,.kx-carousel--morph .kx-carousel__next{position:absolute;top:50%;left:20px;z-index:4;width:48px;height:48px;margin-top:-24px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(10,10,10,.5);color:#fff;backdrop-filter:blur(10px);transition:border-color .2s,color .2s}
+.kx-carousel--morph .kx-carousel__next{left:auto;right:20px}
+.kx-carousel--morph .kx-carousel__prev:hover,.kx-carousel--morph .kx-carousel__next:hover{border-color:var(--_accent);color:var(--_accent)}
+.kx-carousel--morph .kx-carousel__prev::before,.kx-carousel--morph .kx-carousel__next::before{content:"";display:block;width:8px;height:8px;margin:auto;border:solid currentColor;border-width:1.5px 0 0 1.5px;transform:translateX(2px) rotate(-45deg)}
+.kx-carousel--morph .kx-carousel__next::before{transform:translateX(-2px) rotate(135deg)}
+.kx-carousel--morph .kx-carousel__dots{position:absolute;left:12px;right:12px;bottom:24px;z-index:4;display:flex;justify-content:safe center;gap:12px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.kx-carousel--morph .kx-carousel__dots button{position:relative;flex:none;width:clamp(52px,10cqw,100px);aspect-ratio:8/5;overflow:hidden;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#161616;opacity:.6;transition:opacity .3s,transform .3s}
+.kx-carousel--morph .kx-carousel__dots button:hover{opacity:1;transform:translateY(-3px)}
+.kx-carousel--morph .kx-carousel__dots button[aria-current="true"]{opacity:1;border-color:var(--_accent)}
+.kx-carousel--morph .kx-carousel__dots img{display:block;width:100%;height:100%;object-fit:cover}
+.kx-carousel--morph .kx-carousel__dots button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--_accent);transform:scaleX(0);transform-origin:left}
+.kx-carousel--morph .kx-carousel__dots button[aria-current="true"]::after{animation:kx-morph-progress var(--_auto) linear forwards}
+@media (hover:hover){.kx-carousel--morph:has(button:hover) .kx-carousel__dots button::after{animation-play-state:paused}}
+@keyframes kx-morph-in{from{opacity:0;filter:blur(var(--_blur)) saturate(1.3);transform:scale(1.08)}}
+@keyframes kx-morph-progress{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.kx-carousel--morph{--_speed:1ms!important;--_blur:0px!important}.kx-carousel--morph .kx-carousel__dots button::after{animation:none!important}}
+.kx-carousel--fabric{
+  --_bg:var(--kx-bg,#050506);
+  --_text:var(--kx-text,#ededf0);
+  --_accent:var(--kx-accent,#7c6cff);
+  --_radius:var(--kx-radius,4px);
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  height:var(--kx-height,560px);
+  overflow:hidden;
+  container-type:inline-size;
+  background:var(--_bg);
+  color:var(--_text);
+  user-select:none;
+  touch-action:pan-y;
+  cursor:grab;
+  outline:none;
+}
+.kx-carousel--fabric:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--fabric.is-dragging{cursor:grabbing}
+.kx-carousel--fabric .kx-carousel__track{
+  position:absolute;
+  inset:0 0 96px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.kx-carousel--fabric .kx-carousel__item{
+  position:absolute;
+  top:50%;
+  left:50%;
+  height:min(var(--kx-size,320px),72cqw);
+  aspect-ratio:3/4;
+  translate:-50% -50%;
+  transform-origin:50% 0;
+}
+.kx-carousel--fabric .kx-carousel__item > img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:var(--_radius);
+  -webkit-user-drag:none;
+}
+.kx-carousel--fabric .is-cloth > img{opacity:0}
+.kx-carousel--fabric .kx-cloth{
+  position:absolute;
+  inset:0;
+  display:flex;
+}
+.kx-carousel--fabric .kx-cloth span{
+  position:relative;
+  flex:none;
+  height:100%;
+  margin-right:-1px;
+  background-repeat:no-repeat;
+}
+.kx-carousel--fabric .kx-cloth span:first-child{border-radius:var(--_radius) 0 0 var(--_radius)}
+.kx-carousel--fabric .kx-cloth span:last-child{margin-right:0;border-radius:0 var(--_radius) var(--_radius) 0}
+.kx-carousel--fabric .kx-cloth i{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  border-radius:inherit;
+}
+
+.kx-carousel--fabric .kx-carousel__caption{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:28px;
+  display:grid;
+  gap:4px;
+  text-align:center;
+  pointer-events:none;
+}
+.kx-carousel--fabric .kx-carousel__caption strong{
+  font-size:clamp(20px,4cqw,30px);
+  font-weight:500;
+  letter-spacing:-.02em;
+}
+.kx-carousel--fabric .kx-carousel__caption span{font-size:14px;opacity:.55}
+.kx-marquee--logos{
+  --_accent:var(--kx-accent,#30D158);
+  --_bg:var(--kx-bg,#0a0a0a);
+  --_tile:var(--kx-tile,#141414);
+  --_size:var(--kx-size,76px);
+  --_gap:var(--kx-gap,56px);
+  --_radius:var(--kx-radius,16px);
+  --_speed:var(--kx-speed,24s);
+  --_fade:var(--kx-fade,14%);
+  position:relative;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  width:100%;
+   height:100%;
+  min-height:var(--kx-height,420px);
+  margin:auto;
+  overflow:hidden;
+  background:var(--_bg);
+}
+.kx-marquee--logos .kx-marquee__track{
+  display:flex;
+  flex:none;
+  width:max-content;
+  animation:kx-marquee-logos var(--_speed) linear infinite;
+}
+.kx-marquee--logos::before,
+.kx-marquee--logos::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  z-index:1;
+  width:var(--_fade);
+  pointer-events:none;
+}
+.kx-marquee--logos::before{left:0;background:linear-gradient(90deg,var(--_bg),transparent)}
+.kx-marquee--logos::after{right:0;background:linear-gradient(270deg,var(--_bg),transparent)}
+.kx-marquee--logos:hover .kx-marquee__track{animation-play-state:paused}
+.kx-marquee--logos .kx-marquee__group{
+  display:flex;
+  flex:none;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.kx-marquee--logos .kx-marquee__item{
+  display:grid;
+  place-items:center;
+  flex:none;
+  box-sizing:border-box;
+  width:var(--_size);
+  height:var(--_size);
+  margin-right:var(--_gap);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--_radius);
+  background:var(--_tile);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s;
+}
+.kx-marquee--logos .kx-marquee__item:hover{
+  border-color:var(--_accent);
+  transform:translateY(-4px);
+}
+.kx-marquee--logos .kx-marquee__item img,
+.kx-marquee--logos .kx-marquee__icon{
+  grid-area:1 / 1;
+  width:52%;
+  height:52%;
+}
+.kx-marquee--logos .kx-marquee__item img{object-fit:contain}
+.kx-marquee--logos .kx-marquee__icon{
+  display:none;
+  background:var(--_accent);
+  -webkit-mask:center / contain no-repeat;
+  mask:center / contain no-repeat;
+}
+.kx-marquee--logos .is-masked img{opacity:0}
+.kx-marquee--logos .is-masked .kx-marquee__icon{display:block}
+@keyframes kx-marquee-logos{
+  to{transform:translate3d(-50%,0,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .kx-marquee--logos .kx-marquee__track{animation:none}
+}
+  .kx-carousel--horizon{
+  --_accent:var(--kx-accent,#30D158);
+  --_bg:var(--kx-bg,#0a0a0a);
+  --_text:var(--kx-text,#f5f5f7);
+  --_radius:var(--kx-radius,14px);
+  --_fade:var(--kx-fade,24%);
+  position:relative;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  height:100%;
+  min-height:var(--kx-height,640px);
+  margin:auto;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--_bg);
+  color:var(--_text);
+  text-align:center;
+  user-select:none;
+  touch-action:pan-y;
+  cursor:grab;
+  outline:none;
+}
+.kx-carousel--horizon:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--horizon.is-dragging{cursor:grabbing}
+.kx-carousel--horizon .kx-carousel__title{
+  margin:0;
+  padding:0 16px;
+  font-size:clamp(30px,5vw,58px);
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.035em;
+}
+.kx-carousel--horizon .kx-carousel__title em{
+  display:block;
+  font-style:normal;
+  color:var(--_accent);
+}
+.kx-carousel--horizon .kx-carousel__caption{
+  max-width:36ch;
+  margin:0;
+  padding:0 16px;
+  font-size:15px;
+  line-height:1.6;
+  opacity:.55;
+}
+.kx-carousel--horizon .kx-carousel__track{display:none}
+.kx-carousel--horizon .kx-carousel__stage{
+  position:relative;
+  flex:none;
+  width:100%;
+  margin:12px 0;
+}
+.kx-carousel--horizon .kx-carousel__stage::after{
+  content:"";
+  position:absolute;
+  inset:-30px 0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(90deg,var(--_bg),transparent var(--_fade),transparent calc(100% - var(--_fade)),var(--_bg));
+}
+.kx-carousel--horizon .kx-carousel__stage span{
+  position:absolute;
+  top:50%;
+  left:50%;
+  background-repeat:no-repeat;
+  backface-visibility:hidden;
+}
+.kx-carousel--horizon .kx-carousel__stage .is-first{border-radius:var(--_radius) 0 0 var(--_radius)}
+.kx-carousel--horizon .kx-carousel__stage .is-last{border-radius:0 var(--_radius) var(--_radius) 0}
+.kx-carousel--fan{
+  --_accent:var(--kx-accent,#30D158);
+  --_bg:var(--kx-bg,#0a0a0a);
+  --_radius:var(--kx-radius,22px);
+  --_angle:var(--kx-angle,8deg);
+  --_arc:var(--kx-arc,4);
+  --_dim:var(--kx-dim,.12);
+  --_speed:var(--kx-speed,600ms);
+  --_ease:cubic-bezier(.22,1,.36,1);
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-height:var(--kx-height,580px);
+  margin:auto;
+  overflow:hidden;
+  isolation:isolate;
+  container-type:inline-size;
+  background:var(--_bg);
+  user-select:none;
+  touch-action:pan-y;
+  outline:none;
+}
+.kx-carousel--fan:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--fan.is-dragging{cursor:grabbing;--_speed:120ms}
+.kx-carousel--fan .kx-carousel__track{
+  position:absolute;
+  inset:0 0 88px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.kx-carousel--fan .kx-carousel__item{
+  --_w:min(var(--kx-size,240px),56cqw);
+  --d:0;
+  --ad:0;
+  --push:0;
+  --lift:0px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:var(--_w);
+  aspect-ratio:2/3;
+  margin:calc(var(--_w) * -.75) 0 0 calc(var(--_w) / -2);
+  overflow:hidden;
+  border-radius:var(--_radius);
+  background:#161616;
+  box-shadow:var(--kx-shadow,0 24px 50px -20px rgba(0,0,0,.85));
+  cursor:pointer;
+  transform-origin:50% calc(var(--_w) * var(--_arc));
+  transform:rotate(calc(var(--d) * var(--_angle) + var(--push) * 1deg)) translateY(var(--lift));
+  transition:transform var(--_speed) var(--_ease),opacity var(--_speed) var(--_ease),filter var(--_speed) var(--_ease);
+  filter:brightness(calc(1 - var(--ad) * var(--_dim)));
+}
+.kx-carousel--fan .kx-carousel__item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:inherit;
+  transition:border-color .3s;
+}
+.kx-carousel--fan .kx-carousel__item.is-active{--lift:-16px}
+.kx-carousel--fan .kx-carousel__item.is-active::after{border:2px solid var(--_accent)}
+.kx-carousel--fan .kx-carousel__item.is-hover{--lift:-30px;filter:none}
+.kx-carousel--fan .kx-carousel__item.is-hidden{opacity:0;pointer-events:none}
+.kx-carousel--fan .kx-carousel__item img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  -webkit-user-drag:none;
+}
+.kx-carousel--fan .kx-carousel__controls{
+  position:absolute;
+  bottom:24px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+}
+.kx-carousel--fan .kx-carousel__prev,
+.kx-carousel--fan .kx-carousel__next{
+  flex:none;
+  width:42px;
+  height:42px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  background:#141414;
+  color:#f5f5f7;
+  cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.kx-carousel--fan .kx-carousel__prev::before,
+.kx-carousel--fan .kx-carousel__next::before{
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  margin:auto;
+  border:solid currentColor;
+  border-width:1.5px 0 0 1.5px;
+  transform:translateX(2px) rotate(-45deg);
+}
+.kx-carousel--fan .kx-carousel__next::before{transform:translateX(-2px) rotate(135deg)}
+.kx-carousel--fan .kx-carousel__controls > button:hover{border-color:var(--_accent);color:var(--_accent)}
+.kx-carousel--fan button:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
+.kx-carousel--fan .kx-carousel__dots{display:flex;gap:2px}
+.kx-carousel--fan .kx-carousel__dots button{
+  display:grid;
+  place-items:center;
+  width:16px;
+  height:24px;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+.kx-carousel--fan .kx-carousel__dots button::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:7px;
+  background:rgba(255,255,255,.22);
+  transition:width .3s var(--_ease),background-color .3s;
+}
+.kx-carousel--fan .kx-carousel__dots button[aria-current="true"]{width:28px}
+.kx-carousel--fan .kx-carousel__dots button[aria-current="true"]::before{width:20px;background:var(--_accent)}
+@media (prefers-reduced-motion:reduce){
+  .kx-carousel--fan{--_speed:0ms!important}
+}
+  .kx-carousel--orbit{
+  --_accent:var(--kx-accent,#30D158);
+  --_bg:var(--kx-bg,#0a0a0a);
+  --_text:var(--kx-text,#f5f5f7);
+  --_radius:var(--kx-radius,12px);
+  --_step:var(--kx-step,20deg);
+  --_dim:var(--kx-dim,.2);
+  --_speed:var(--kx-speed,700ms);
+  --_ease:cubic-bezier(.22,1,.36,1);
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-height:var(--kx-height,620px);
+  margin:auto;
+  overflow:hidden;
+  isolation:isolate;
+  container-type:inline-size;
+  background:var(--_bg);
+  color:var(--_text);
+  user-select:none;
+  outline:none;
+}
+.kx-carousel--orbit:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--orbit.is-dragging{--_speed:120ms}
+.kx-carousel--orbit .kx-carousel__track,
+.kx-carousel--orbit .kx-carousel__caption{
+  --_w:min(var(--kx-size,230px),38cqw);
+  --_x:8cqw;
+}
+.kx-carousel--orbit .kx-carousel__track{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  width:calc(var(--_x) + var(--_w));
+  margin:0;
+  padding:0;
+  list-style:none;
+  touch-action:none;
+  cursor:grab;
+}
+.kx-carousel--orbit .kx-carousel__item{
+  --d:0;
+  --ad:0;
+  position:absolute;
+  left:var(--_x);
+  top:50%;
+  width:var(--_w);
+  aspect-ratio:8/5;
+  margin-top:calc(var(--_w) * -.3125);
+  overflow:hidden;
+  border-radius:var(--_radius);
+  background:#161616;
+  cursor:pointer;
+  transform-origin:calc(var(--_w) / 2 - min(var(--kx-curve,520px),110cqw)) 50%;
+  transform:rotate(calc(var(--d) * var(--_step)));
+  filter:brightness(calc(1 - var(--ad) * var(--_dim)));
+  transition:transform var(--_speed) var(--_ease),filter var(--_speed) var(--_ease),opacity var(--_speed);
+}
+.kx-carousel--orbit .kx-carousel__item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1.5px solid var(--_accent);
+  border-radius:inherit;
+  opacity:0;
+  transition:opacity var(--_speed);
+}
+.kx-carousel--orbit .kx-carousel__item.is-active::after{opacity:1}
+.kx-carousel--orbit .kx-carousel__item.is-hidden{opacity:0;pointer-events:none}
+.kx-carousel--orbit .kx-carousel__item img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  -webkit-user-drag:none;
+}
+.kx-carousel--orbit .kx-carousel__caption{
+  position:absolute;
+  top:50%;
+  left:calc(var(--_x) + var(--_w) + clamp(20px,4cqw,56px));
+  right:20px;
+  transform:translateY(-50%);
+}
+.kx-carousel--orbit .kx-carousel__caption p{margin:0}
+.kx-carousel--orbit .kx-carousel__count{
+  font-size:14px;
+  letter-spacing:.14em;
+  font-variant-numeric:tabular-nums;
+}
+.kx-carousel--orbit .kx-carousel__count b{font-weight:600;color:var(--_accent)}
+.kx-carousel--orbit .kx-carousel__count span{opacity:.5}
+.kx-carousel--orbit h2{
+  margin:14px 0;
+  font-size:clamp(28px,6cqw,68px);
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.035em;
+}
+.kx-carousel--orbit .kx-carousel__meta{font-size:15px;opacity:.55}
+.kx-carousel--orbit .is-a h2,
+.kx-carousel--orbit .is-a .kx-carousel__meta{animation:kx-orbit-a .6s var(--_ease) both}
+.kx-carousel--orbit .is-b h2,
+.kx-carousel--orbit .is-b .kx-carousel__meta{animation:kx-orbit-b .6s var(--_ease) both}
+.kx-carousel--orbit .kx-carousel__controls{display:flex;gap:10px;margin-top:32px}
+.kx-carousel--orbit button{
+  width:42px;
+  height:42px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.kx-carousel--orbit button:hover{border-color:var(--_accent);color:var(--_accent)}
+.kx-carousel--orbit button:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
+.kx-carousel--orbit button::before{
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  margin:auto;
+  border:solid currentColor;
+  border-width:1.5px 0 0 1.5px;
+  transform:translateY(2px) rotate(45deg);
+}
+.kx-carousel--orbit .kx-carousel__next::before{transform:translateY(-2px) rotate(225deg)}
+@keyframes kx-orbit-a{from{opacity:0;transform:translateY(16px)}}
+@keyframes kx-orbit-b{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){
+  .kx-carousel--orbit{--_speed:0ms!important}
+  .kx-carousel--orbit .kx-carousel__caption *{animation:none!important}
+}
+  .kx-carousel--ring{
+  --_accent:var(--kx-accent,#30D158);
+  --_bg:var(--kx-bg,#0a0a0a);
+  --_text:var(--kx-text,#f5f5f7);
+  --_radius:var(--kx-radius,18px);
+  position:relative;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  min-height:var(--kx-height,680px);
+  margin:auto;
+  padding:32px 0 24px;
+  overflow:hidden;
+  isolation:isolate;
+  container-type:inline-size;
+  background:var(--_bg);
+  color:var(--_text);
+  text-align:center;
+  user-select:none;
+  outline:none;
+}
+.kx-carousel--ring:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--ring .kx-carousel__header h2{
+  margin:0 0 6px;
+  font-size:clamp(28px,4cqw,44px);
+  font-weight:600;
+  letter-spacing:-.03em;
+}
+.kx-carousel--ring .kx-carousel__header em{font-style:normal;color:var(--_accent)}
+.kx-carousel--ring .kx-carousel__header p{margin:0;font-size:14px;opacity:.5}
+.kx-carousel--ring .kx-carousel__track{
+  position:relative;
+  flex:1;
+  margin:0;
+  padding:0;
+  list-style:none;
+  perspective:var(--kx-depth,1600px);
+  touch-action:pan-y;
+  cursor:grab;
+}
+.kx-carousel--ring.is-dragging .kx-carousel__track{cursor:grabbing}
+.kx-carousel--ring .kx-carousel__item{
+  --_w:min(var(--kx-size,300px),64cqw);
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:var(--_w);
+  aspect-ratio:3/4;
+  margin:calc(var(--_w) / -1.5) 0 0 calc(var(--_w) / -2);
+  overflow:hidden;
+  border-radius:var(--_radius);
+  background:#161616;
+  text-align:left;
+  cursor:pointer;
+}
+.kx-carousel--ring .kx-carousel__item img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  -webkit-user-drag:none;
+}
+.kx-carousel--ring .kx-carousel__item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:inherit;
+  transition:border-color .4s;
+}
+.kx-carousel--ring .kx-carousel__item.is-active::after{border:2px solid var(--_accent)}
+.kx-carousel--ring figcaption{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  display:grid;
+  gap:4px;
+  padding:64px 22px 22px;
+  background:linear-gradient(transparent,rgba(0,0,0,.82));
+  color:#fff;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1);
+}
+.kx-carousel--ring .is-active figcaption{opacity:1;transform:none}
+.kx-carousel--ring figcaption strong{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.kx-carousel--ring figcaption span{font-size:13px;opacity:.75}
+.kx-carousel--ring figcaption small{margin-top:6px;font-size:12px;color:var(--_accent)}
+.kx-carousel--ring .kx-carousel__controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+}
+.kx-carousel--ring .kx-carousel__count{
+  min-width:64px;
+  font-size:13px;
+  letter-spacing:.12em;
+  font-variant-numeric:tabular-nums;
+  opacity:.6;
+}
+.kx-carousel--ring button{
+  width:42px;
+  height:42px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.kx-carousel--ring button:hover{border-color:var(--_accent);color:var(--_accent)}
+.kx-carousel--ring button:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
+.kx-carousel--ring button::before{
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  margin:auto;
+  border:solid currentColor;
+  border-width:1.5px 0 0 1.5px;
+  transform:translateX(2px) rotate(-45deg);
+}
+.kx-carousel--ring .kx-carousel__next::before{transform:translateX(-2px) rotate(135deg)}
+.kx-carousel--box{--_accent:var(--kx-accent,#30D158);--_w:min(var(--kx-size,420px),72cqw);--lift:0px;position:relative;box-sizing:border-box;width:100%;height:100%;min-height:var(--kx-height,520px);margin:auto;overflow:hidden;isolation:isolate;container-type:inline-size;background:var(--kx-bg,#0a0a0a);color:var(--kx-text,#f5f5f7);user-select:none;outline:none}
+.kx-carousel--box:focus-visible{box-shadow:inset 0 0 0 2px var(--_accent)}
+.kx-carousel--box .kx-carousel__track{position:absolute;inset:0 0 80px;margin:0;padding:0;list-style:none;perspective:var(--kx-depth,1200px);touch-action:pan-y;cursor:grab}
+.kx-carousel--box.is-dragging .kx-carousel__track{cursor:grabbing}
+.kx-carousel--box .kx-carousel__item{position:absolute;top:50%;left:50%;width:var(--_w);aspect-ratio:4/3;margin:calc(var(--_w) * -.375) 0 0 calc(var(--_w) / -2);overflow:hidden;border-radius:var(--kx-radius,6px);background:#161616;visibility:hidden;backface-visibility:hidden;transform:translateZ(calc(var(--_w) / -2 - var(--lift))) rotateY(var(--a,0deg)) translateZ(calc(var(--_w) / 2))}
+.kx-carousel--box .kx-carousel__item.is-visible{visibility:visible}
+.kx-carousel--box .kx-carousel__item img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(var(--light,1));-webkit-user-drag:none}
+.kx-carousel--box .kx-carousel__controls{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:10px}
+.kx-carousel--box button{padding:8px 18px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.kx-carousel--box button:hover{border-color:var(--_accent);color:var(--_accent)}
+.kx-carousel--box button:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
+.kx-marquee--curve{
+  --_bg:var(--kx-bg,#050506);
+  --_accent:var(--kx-accent,#7c6cff);
+  --_size:var(--kx-size,190px);
+  --_gap:var(--kx-gap,16px);
+  --_radius:var(--kx-radius,14px);
+  --_speed:var(--kx-speed,40s);
+  --_curve:var(--kx-curve,9deg);
+  --_tilt:var(--kx-tilt,8deg);
+  --_angle:var(--kx-angle,-6deg);
+  --_opacity:var(--kx-opacity,.65);
+  --_scale:var(--kx-scale,1.04);
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  height:var(--kx-height,560px);
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--_bg);
+  perspective:1200px;
+}
+.kx-marquee--curve::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(var(--_bg),transparent 22%,transparent 78%,var(--_bg)),
+    linear-gradient(90deg,var(--_bg),transparent 16%,transparent 84%,var(--_bg));
+}
+.kx-marquee--curve .kx-marquee__track{display:contents}
+.kx-marquee--curve .kx-marquee__col{
+  --_r:calc((var(--_size) + var(--_gap)) / (2 * sin(var(--_curve) / 2)));
+  --_a:calc(var(--n) * var(--_curve));
+  position:absolute;
+  top:-20%;
+  left:calc(50% - var(--_size) / 2);
+  width:var(--_size);
+  height:140%;
+  transform:
+    rotateX(calc(var(--_tilt) - var(--py,0) * 3deg))
+    rotateY(calc(var(--px,0) * 4deg))
+    rotateZ(var(--_angle))
+    translate3d(calc(sin(var(--_a)) * var(--_r)),0,calc((1 - cos(var(--_a))) * var(--_r)))
+    rotateY(calc(var(--_a) * -1));
+  transition:transform .8s cubic-bezier(.22,1,.36,1);
+}
+.kx-marquee--curve .kx-marquee__lane{
+  animation:kx-marquee-curve calc(var(--_speed) * var(--k)) linear infinite;
+  animation-delay:calc(var(--_speed) * var(--o) * -1);
+}
+.kx-marquee--curve .kx-marquee__col:nth-child(even) .kx-marquee__lane{animation-direction:reverse}
+.kx-marquee--curve .kx-marquee__col:hover .kx-marquee__lane{animation-play-state:paused}
+.kx-marquee--curve .kx-marquee__item{
+  margin:0 0 var(--_gap);
+  aspect-ratio:10/13;
+  overflow:hidden;
+  border-radius:var(--_radius);
+  opacity:var(--_opacity);
+  box-shadow:var(--kx-shadow,0 18px 40px -18px rgba(0,0,0,.8));
+  transition:opacity .35s,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;
+}
+.kx-marquee--curve .kx-marquee__item img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.kx-marquee--curve .kx-marquee__item:hover{
+  opacity:1;
+  transform:scale(var(--_scale));
+  box-shadow:0 0 0 1px var(--_accent),0 24px 50px -18px rgba(0,0,0,.9);
+}
+@keyframes kx-marquee-curve{
+  to{transform:translate3d(0,-50%,0)}
+}
+@media (max-width:600px){
+  .kx-marquee--curve{--_size:calc(var(--kx-size,190px) * .65)}
+}
+@media (prefers-reduced-motion:reduce){
+  .kx-marquee--curve .kx-marquee__lane{animation:none}
+  .kx-marquee--curve .kx-marquee__col{transition:none}
+}
+
+
 
 
 /* ───────────── loaders ───────────── */
@@ -2135,16 +3036,1357 @@ mask-composite:intersect}
     () => {}
 ],
 /* carousels */
-'scroll-wheel-carousel': [["kx-carousel--wheel"], null],
-'marquee-carousel': [["kx-mq-carousel"], null],
-'card-fan-carousel': [["kx-cf-carousel"], null],
-'box-carousel': [["kx-box-carousel"], null],
-'orbit-index-carousel': [["kx-oi-carousel"], null],
-'logo-marquee-carousel':[["kx-mq-carousel"], null],  
-'horizon-reel-carousel':[["kx-hr-carousel"], null],
-'fabric-flow-carousel':[["kx-ff-carousel"], null],
-'orbit-ring-carousel':[["kx-or-carousel"], null],
-'morph-gallery-carousel':[["kx-morph-carousel"],null],
+ 'scroll-wheel-carousel': [
+  ["kx-carousel--wheel"],
+  (el)=>{const track = el.querySelector(".kx-carousel__track");
+  const prev = el.querySelector(".kx-carousel__prev");
+  const next = el.querySelector(".kx-carousel__next");
+  const pad = (n) => String(n).padStart(2, "0");
+ 
+
+  if (!track.children.length) {
+    for (let i = 1; i <= Number(track.dataset.count); i++) {
+      const li = document.createElement("li");
+      const img = new Image();
+      li.className = "kx-carousel__item";
+      img.src = track.dataset.src.replace("{i}", i);
+      img.alt = "";
+      li.append(img);
+      track.append(li);
+    }
+  }
+
+  const items = [...track.children];
+  const last = items.length - 1;
+  if (last < 0) return;
+
+  const captions = items.map((item, i) => {
+    let caption = item.querySelector(".kx-carousel__caption");
+
+    if (!caption) {
+      caption = document.createElement("button");
+      caption.type = "button";
+      caption.className = "kx-carousel__caption";
+      caption.textContent =
+        item.dataset.caption ||
+        item.querySelector("img")?.alt ||
+        pad(i + 1);
+
+      item.append(caption);
+    }
+
+    return caption;
+  });
+
+  const ac = new AbortController();
+
+  const on = (target, type, fn, options) =>
+    target.addEventListener(type, fn, {
+      signal: ac.signal,
+      ...options
+    });
+
+  const clamp = (v) => Math.min(last, Math.max(0, v));
+
+  let pos = Math.floor(last / 2);
+  let drag = null;
+  let dragged = false;
+  let wheelSum = 0;
+  let wheelTime = 0;
+
+  const render = () => {
+
+    const active = Math.round(pos);
+
+    items.forEach((item, i) => {
+
+      const d = i - pos;
+
+      item.style.setProperty("--d", d);
+      item.style.setProperty("--ad", Math.abs(d));
+
+      item.classList.toggle("is-active", i === active);
+      item.classList.toggle("is-hidden", Math.abs(d) > 4);
+
+      captions[i].tabIndex = i === active ? 0 : -1;
+      captions[i].setAttribute("aria-current", i === active);
+
+    });
+
+    prev.disabled = active === 0;
+    next.disabled = active === last;
+
+  };
+
+  const go = (i) => {
+
+    pos = clamp(Math.round(i));
+
+    render();
+
+  };
+
+  on(prev, "click", () => go(pos - 1));
+  on(next, "click", () => go(pos + 1));
+
+  captions.forEach((caption, i) =>
+
+    on(caption, "click", () => {
+
+      if (!dragged) go(i);
+
+    })
+
+  );
+
+  on(el, "keydown", (e) => {
+
+    const to = {
+
+      ArrowUp: pos - 1,
+      ArrowDown: pos + 1,
+      Home: 0,
+      End: last
+
+    }[e.key];
+
+    if (to === undefined) return;
+
+    e.preventDefault();
+
+    go(to);
+
+    if (captions.includes(document.activeElement)) {
+
+      captions[pos].focus({ preventScroll: true });
+
+    }
+
+  });
+
+  on(el, "wheel", (e) => {
+
+    const dir = Math.sign(e.deltaY);
+
+    if (
+      !dir ||
+      e.ctrlKey ||
+      (dir < 0 && pos <= 0) ||
+      (dir > 0 && pos >= last)
+    ) return;
+
+    e.preventDefault();
+
+    if (
+      e.timeStamp - wheelTime > 200 ||
+      Math.sign(wheelSum) !== dir
+    ) {
+
+      wheelSum = 0;
+
+    }
+
+    wheelTime = e.timeStamp;
+
+    wheelSum += e.deltaY * (e.deltaMode ? 40 : 1);
+
+    if (Math.abs(wheelSum) < 40) return;
+
+    wheelSum = 0;
+
+    go(pos + dir);
+
+  }, { passive: false });
+
+  on(el, "pointerdown", (e) => {
+
+    dragged = false;
+
+    if (
+      e.button ||
+      e.target.closest(".kx-carousel__prev,.kx-carousel__next")
+    ) return;
+
+    drag = {
+
+      y: e.clientY,
+      pos,
+      id: e.pointerId
+
+    };
+
+  });
+
+  on(el, "pointermove", (e) => {
+
+    if (!drag || e.pointerId !== drag.id) return;
+
+    const dy = e.clientY - drag.y;
+
+    if (!dragged && Math.abs(dy) < 6) return;
+
+    if (!dragged) {
+
+      dragged = true;
+
+      el.setPointerCapture(e.pointerId);
+
+      el.classList.add("is-dragging");
+
+    }
+
+    pos = clamp(drag.pos - dy / 60);
+
+    render();
+
+  });
+
+  const end = () => {
+
+    if (!drag) return;
+
+    drag = null;
+
+    el.classList.remove("is-dragging");
+
+    go(pos);
+
+  };
+
+  on(el, "pointerup", end);
+  on(el, "pointercancel", end);
+
+  on(el, "pointerleave", () => {
+
+    if (!dragged) drag = null;
+
+  });
+
+  render();
+
+  return () => ac.abort();
+
+},],
+'morph-gallery-carousel':[["kx-mq-carousel--wheel"],(el)=>{
+  const root = el.matches(".kx-carousel--morph") ? el : el.querySelector(".kx-carousel--morph");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track"), dots = root.querySelector(".kx-carousel__dots");
+
+  if (!track.children.length) for (let i = 1; i <= Number(track.dataset.count); i++) {
+    const li = document.createElement("li"), img = new Image();
+    li.className = "kx-carousel__item";
+    img.src = track.dataset.src.replace("{i}", i);
+    img.alt = "";
+    li.append(img);
+    track.append(li);
+  }
+
+  const items = [...track.children], total = items.length;
+  if (!total) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn) => target.addEventListener(type, fn, { signal: ac.signal });
+  let active = 0, startX = null;
+
+  const go = (n) => {
+    const next = (n + total) % total;
+    if (next === active) return;
+    items.forEach((item, i) => {
+      item.classList.toggle("is-previous", i === active);
+      item.classList.toggle("is-active", i === next);
+      item.setAttribute("aria-hidden", i !== next);
+    });
+    active = next;
+    [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", i === active));
+    dots.scrollTo({ left: dots.children[active].offsetLeft - dots.clientWidth / 2, behavior: "smooth" });
+  };
+
+  dots.replaceChildren(...items.map((item, i) => {
+    const dot = document.createElement("button"), thumb = new Image();
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Go to image ${i + 1}`);
+    dot.setAttribute("aria-current", i === 0);
+    thumb.src = item.querySelector("img").src;
+    thumb.alt = "";
+    dot.append(thumb);
+    listen(dot, "click", () => go(i));
+    return dot;
+  }));
+  items.forEach((item, i) => { item.classList.toggle("is-active", i === 0); item.setAttribute("aria-hidden", i !== 0); });
+
+  listen(root.querySelector(".kx-carousel__prev"), "click", () => go(active - 1));
+  listen(root.querySelector(".kx-carousel__next"), "click", () => go(active + 1));
+  listen(dots, "animationend", () => { if (parseFloat(getComputedStyle(root).getPropertyValue("--_auto")) > 0) go(active + 1); });
+  listen(root, "keydown", (e) => { const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (dir) { e.preventDefault(); go(active + dir); } });
+  listen(root, "dragstart", (e) => e.preventDefault());
+  listen(root, "pointerdown", (e) => { startX = e.target.closest("button") ? null : e.clientX; });
+  listen(root, "pointerup", (e) => { if (startX !== null && Math.abs(e.clientX - startX) > 40) go(active + (e.clientX < startX ? 1 : -1)); startX = null; });
+  listen(root, "pointercancel", () => { startX = null; });
+
+  return () => ac.abort();
+},],
+'card-fan-carousel': [["kx-cf-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--fan") ? el : el.querySelector(".kx-carousel--fan");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track");
+  const dots = root.querySelector(".kx-carousel__dots");
+
+  if (!track.children.length) {
+    for (let i = 1; i <= Number(track.dataset.count); i++) {
+      const li = document.createElement("li");
+      const img = new Image();
+      li.className = "kx-carousel__item";
+      img.src = track.dataset.src.replace("{i}", i);
+      img.alt = "";
+      li.append(img);
+      track.append(li);
+    }
+  }
+
+  const items = [...track.children];
+  const total = items.length;
+  if (!total) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn, options) =>
+    target.addEventListener(type, fn, { signal: ac.signal, ...options });
+  const wrap = (n) => ((n % total) + total) % total;
+  const offset = (i) => wrap(i - pos + total / 2) - total / 2;
+  let pos = Math.floor((total - 1) / 2);
+  let drag = null, dragged = false, hover = -1;
+  let wheelSum = 0, wheelLock = 0;
+
+  dots.replaceChildren(...items.map((_, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Go to card ${i + 1}`);
+    listen(dot, "click", () => go(pos + offset(i)));
+    return dot;
+  }));
+
+  const render = () => {
+    const active = wrap(Math.round(pos));
+    items.forEach((item, i) => {
+      const d = offset(i);
+      item.style.setProperty("--d", d);
+      item.style.setProperty("--ad", Math.abs(d));
+      item.style.setProperty("--push", hover < 0 || drag ? 0 : Math.sign(Math.round(d - offset(hover))) * 3);
+      item.style.zIndex = Math.round(100 - Math.abs(d) * 10);
+      item.classList.toggle("is-active", i === active);
+      item.classList.toggle("is-hover", i === hover && i !== active && !drag);
+      item.classList.toggle("is-hidden", Math.abs(d) > Math.min(3.5, total / 2 - 1));
+      item.setAttribute("aria-hidden", i !== active);
+    });
+    [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", i === active));
+  };
+
+  function go(n) {
+    pos = Math.round(n);
+    hover = -1;
+    render();
+  }
+
+  listen(root.querySelector(".kx-carousel__prev"), "click", () => go(pos - 1));
+  listen(root.querySelector(".kx-carousel__next"), "click", () => go(pos + 1));
+
+  items.forEach((item, i) => {
+    listen(item, "pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || drag) return;
+      hover = i;
+      render();
+    });
+    listen(item, "click", () => { if (!dragged) go(pos + offset(i)); });
+  });
+  listen(track, "pointerout", (e) => {
+    if (items.some((item) => item.contains(e.relatedTarget))) return;
+    hover = -1;
+    render();
+  });
+
+  listen(root, "pointerdown", (e) => {
+    dragged = false;
+    if (e.button || e.target.closest("button")) return;
+    drag = { x: e.clientX, from: pos, id: e.pointerId };
+  });
+
+  listen(root, "pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 6) return;
+    if (!dragged) {
+      dragged = true;
+      root.setPointerCapture(e.pointerId);
+      root.classList.add("is-dragging");
+    }
+    pos = drag.from - dx / (items[0].offsetWidth * .65);
+    render();
+  });
+
+  const release = () => {
+    if (!drag) return;
+    drag = null;
+    root.classList.remove("is-dragging");
+    go(pos);
+  };
+  listen(root, "pointerup", release);
+  listen(root, "pointercancel", release);
+  listen(root, "pointerleave", () => { if (!dragged) drag = null; });
+  listen(root, "dragstart", (e) => e.preventDefault());
+
+  listen(root, "keydown", (e) => {
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    go(pos + dir);
+  });
+
+  listen(root, "wheel", (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (e.timeStamp < wheelLock) return;
+    wheelSum += e.deltaX;
+    if (Math.abs(wheelSum) < 40) return;
+    go(pos + Math.sign(wheelSum));
+    wheelSum = 0;
+    wheelLock = e.timeStamp + 250;
+  }, { passive: false });
+
+  render();
+  return () => ac.abort();
+}, ],
+'box-carousel': [["kx-box-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--box") ? el : el.querySelector(".kx-carousel--box");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track");
+
+  if (!track.children.length) for (let i = 1; i <= Number(track.dataset.count); i++) {
+    const li = document.createElement("li"), img = new Image();
+    li.className = "kx-carousel__item";
+    img.src = track.dataset.src.replace("{i}", i);
+    img.alt = "";
+    li.append(img);
+    track.append(li);
+  }
+
+  const items = [...track.children], total = items.length;
+  if (!total) return;
+
+  const ac = new AbortController(), still = matchMedia("(prefers-reduced-motion: reduce)");
+  const listen = (target, type, fn) => target.addEventListener(type, fn, { signal: ac.signal });
+  const wrap = (n) => ((n % total) + total) % total;
+  let pos = 0, target = 0, velocity = 0, drawn = null, drag = null, hover = false, frame = 0, rested = performance.now();
+
+  const render = () => {
+    items.forEach((item, i) => {
+      const d = wrap(i - pos + total / 2) - total / 2, seen = Math.abs(d) < 1;
+      item.classList.toggle("is-visible", seen);
+      item.setAttribute("aria-hidden", i !== wrap(Math.round(pos)));
+      if (!seen) return;
+      item.style.setProperty("--a", `${d * 90}deg`);
+      item.style.setProperty("--light", 1 - Math.abs(d) * .6);
+    });
+    track.style.setProperty("--lift", `${Math.abs(Math.sin(pos * Math.PI)) * 90}px`);
+    drawn = pos;
+  };
+
+  const go = (n) => { target = Math.round(n); rested = performance.now(); };
+
+  const tick = (now) => {
+    if (!root.isConnected) return destroy();
+    const style = getComputedStyle(root);
+    const auto = parseFloat(style.getPropertyValue("--kx-auto") || 4);
+    const stiffness = parseFloat(style.getPropertyValue("--kx-speed") || .018);
+
+    if (auto && !hover && !drag && !still.matches && now - rested > auto * 1000) go(target + 1);
+    if (!drag) {
+      velocity = (velocity + (target - pos) * stiffness) * .8;
+      pos += velocity;
+      if (still.matches || (Math.abs(target - pos) < .0005 && Math.abs(velocity) < .0005)) { pos = target; velocity = 0; }
+    }
+    if (pos !== drawn) render();
+    frame = requestAnimationFrame(tick);
+  };
+
+  listen(root.querySelector(".kx-carousel__prev"), "click", () => go(target - 1));
+  listen(root.querySelector(".kx-carousel__next"), "click", () => go(target + 1));
+  listen(root, "keydown", (e) => { const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (dir) { e.preventDefault(); go(target + dir); } });
+  listen(track, "pointerenter", (e) => { hover = e.pointerType === "mouse"; });
+  listen(track, "pointerleave", () => { hover = false; rested = performance.now(); });
+  listen(track, "dragstart", (e) => e.preventDefault());
+  listen(track, "pointerdown", (e) => {
+    if (e.button) return;
+    drag = { x: e.clientX, from: pos, id: e.pointerId };
+    velocity = 0;
+    track.setPointerCapture(e.pointerId);
+    root.classList.add("is-dragging");
+  });
+  listen(track, "pointermove", (e) => { if (drag && e.pointerId === drag.id) pos = drag.from - (e.clientX - drag.x) / items[0].offsetWidth; });
+
+  const release = () => {
+    if (!drag) return;
+    const moved = pos - drag.from;
+    go(Math.abs(moved) > .15 ? drag.from + Math.sign(moved) * Math.max(1, Math.round(Math.abs(moved))) : drag.from);
+    drag = null;
+    root.classList.remove("is-dragging");
+  };
+  listen(track, "pointerup", release);
+  listen(track, "pointercancel", release);
+
+  function destroy() { cancelAnimationFrame(frame); ac.abort(); }
+
+  render();
+  frame = requestAnimationFrame(tick);
+  return destroy;
+}, ],
+'orbit-index-carousel': [["kx-oi-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--orbit") ? el : el.querySelector(".kx-carousel--orbit");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track");
+  const caption = root.querySelector(".kx-carousel__caption");
+  const current = caption.querySelector("b");
+  const count = caption.querySelector(".kx-carousel__count span");
+  const title = caption.querySelector("h2");
+  const meta = caption.querySelector(".kx-carousel__meta");
+
+  if (!track.children.length) {
+    const titles = track.dataset.titles.split(",");
+    for (let i = 1; i <= Number(track.dataset.count); i++) {
+      const li = document.createElement("li");
+      const img = new Image();
+      li.className = "kx-carousel__item";
+      li.dataset.title = titles[(i - 1) % titles.length];
+      img.src = track.dataset.src.replace("{i}", i);
+      img.alt = "";
+      li.append(img);
+      track.append(li);
+    }
+  }
+
+  const items = [...track.children];
+  const total = items.length;
+  if (!total) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn, options) =>
+    target.addEventListener(type, fn, { signal: ac.signal, ...options });
+  const wrap = (n) => ((n % total) + total) % total;
+  const offset = (i) => wrap(i - pos + total / 2) - total / 2;
+  const pad = (n) => String(n).padStart(2, "0");
+  let pos = 0, shown = -1;
+  let drag = null, dragged = false;
+  let wheelSum = 0, wheelLock = 0;
+
+  const render = () => {
+    const active = wrap(Math.round(pos));
+    items.forEach((item, i) => {
+      const d = offset(i);
+      item.style.setProperty("--d", d);
+      item.style.setProperty("--ad", Math.min(Math.abs(d), 3));
+      item.classList.toggle("is-active", i === active);
+      item.classList.toggle("is-hidden", Math.abs(d) > Math.min(3.5, total / 2 - 1));
+    });
+
+    if (active === shown) return;
+    shown = active;
+    const item = items[active];
+    current.textContent = pad(active + 1);
+    count.textContent = ` / ${pad(total)}`;
+    title.textContent = item.dataset.title || item.querySelector("img")?.alt || pad(active + 1);
+    meta.textContent = item.dataset.caption || track.dataset.caption || "";
+    const useA = !caption.classList.contains("is-a");
+    caption.classList.toggle("is-a", useA);
+    caption.classList.toggle("is-b", !useA);
+  };
+
+  const go = (n) => {
+    pos = Math.round(n);
+    render();
+  };
+
+  listen(caption.querySelector(".kx-carousel__prev"), "click", () => go(pos - 1));
+  listen(caption.querySelector(".kx-carousel__next"), "click", () => go(pos + 1));
+  items.forEach((item, i) => listen(item, "click", () => { if (!dragged) go(pos + offset(i)); }));
+
+  listen(track, "pointerdown", (e) => {
+    dragged = false;
+    if (e.button) return;
+    drag = { y: e.clientY, from: pos, id: e.pointerId };
+  });
+
+  listen(track, "pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y;
+    if (!dragged && Math.abs(dy) < 6) return;
+    if (!dragged) {
+      dragged = true;
+      track.setPointerCapture(e.pointerId);
+      root.classList.add("is-dragging");
+    }
+    pos = drag.from - dy / (items[0].offsetHeight * 1.2);
+    render();
+  });
+
+  const release = () => {
+    if (!drag) return;
+    drag = null;
+    root.classList.remove("is-dragging");
+    go(pos);
+  };
+  listen(track, "pointerup", release);
+  listen(track, "pointercancel", release);
+  listen(track, "pointerleave", () => { if (!dragged) drag = null; });
+  listen(track, "dragstart", (e) => e.preventDefault());
+
+  listen(root, "keydown", (e) => {
+    const dir = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    go(pos + dir);
+  });
+
+  listen(track, "wheel", (e) => {
+    if (e.ctrlKey || !e.deltaY) return;
+    e.preventDefault();
+    if (e.timeStamp < wheelLock) return;
+    wheelSum += e.deltaY * (e.deltaMode ? 40 : 1);
+    if (Math.abs(wheelSum) < 40) return;
+    go(pos + Math.sign(wheelSum));
+    wheelSum = 0;
+    wheelLock = e.timeStamp + 220;
+  }, { passive: false });
+
+  render();
+  return () => ac.abort();
+},],
+'logo-marquee-carousel':[["kx-mq-carousel"],(el)=>{
+  const root = el.matches(".kx-marquee--logos") ? el : el.querySelector(".kx-marquee--logos");
+  if (!root) return;
+  const track = root.querySelector(".kx-marquee__track");
+  if (!track || track.querySelector(".kx-marquee__group")) return;
+
+  let items = [...track.querySelectorAll(":scope > .kx-marquee__item")];
+    if (!items.length) {
+    items = track.dataset.icons.split(",").map((name) => {
+      const item = document.createElement("li");
+      const img = new Image();
+      item.className = "kx-marquee__item";
+      img.src = track.dataset.src.replace("{name}", name);
+      img.alt = name;
+      item.append(img);
+      return item;
+    });
+  }
+
+  const groups = [0, 1].map((n) => {
+    const group = document.createElement("ul");
+    group.className = "kx-marquee__group";
+    if (n) group.setAttribute("aria-hidden", "true");
+    return group;
+  });
+  track.replaceChildren(...groups);
+
+  let copies = 0;
+  const build = (next) => {
+    copies = next;
+    groups.forEach((group) => {
+      group.replaceChildren(...Array.from({ length: copies }, () => items.map((item) => item.cloneNode(true))).flat());
+    });
+  };
+
+  const fit = () => {
+    const setWidth = groups[0].scrollWidth / copies;
+    const next = setWidth ? Math.ceil(root.clientWidth / setWidth) : 1;
+    if (next && next !== copies) build(next);
+  };
+
+  build(1);
+
+  let alive = true;
+  items.forEach((item) => {
+    const img = item.querySelector("img");
+    if (!img) return;
+    const icon = item.querySelector(".kx-marquee__icon") || document.createElement("span");
+    icon.className = "kx-marquee__icon";
+    icon.setAttribute("aria-hidden", "true");
+    item.append(icon);
+
+    const probe = new Image();
+    probe.crossOrigin = "anonymous";
+    probe.onload = () => {
+      if (!alive) return;
+      icon.style.webkitMaskImage = icon.style.maskImage = `url("${probe.src}")`;
+      item.classList.add("is-masked");
+      build(copies);
+    };
+    probe.src = img.src;
+  });
+
+  const resize = new ResizeObserver(fit);
+  resize.observe(root);
+  resize.observe(groups[0]);
+
+  return () => {
+    alive = false;
+    resize.disconnect();
+  };
+}, ],  
+'horizon-reel-carousel':[["kx-hr-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--horizon") ? el : el.querySelector(".kx-carousel--horizon");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track");
+  const stage = root.querySelector(".kx-carousel__stage");
+  const STRIPS = 16;
+
+  if (!track.children.length) {
+    for (let i = 1; i <= Number(track.dataset.count); i++) {
+      const li = document.createElement("li");
+      const img = new Image();
+      li.className = "kx-carousel__item";
+      img.src = track.dataset.src.replace("{i}", i);
+      img.alt = "";
+      li.append(img);
+      track.append(li);
+    }
+  }
+
+  const images = [...track.querySelectorAll("img")];
+  if (!images.length) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn) => target.addEventListener(type, fn, { signal: ac.signal });
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const read = (style, name, fallback) => {
+    const n = parseFloat(style.getPropertyValue(name));
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  let frames = [];
+  let width = 0, w = 0, h = 0, step = 0;
+  let offset = 0, velocity = 0, drag = null;
+  let frame = 0, last = 0;
+
+  const wake = () => {
+    if (!frame) frame = requestAnimationFrame(tick);
+  };
+
+  const layout = () => {
+    const style = getComputedStyle(root);
+    width = stage.clientWidth;
+    if (!width) return;
+    h = Math.max(100, Math.min(read(style, "--kx-size", 200), width * .3));
+    w = h * 1.6;
+    step = w + read(style, "--kx-gap", 14);
+    stage.style.height = h * 1.9 + "px";
+    stage.style.perspective = width * .6 + "px";
+
+    const total = Math.max(images.length, Math.ceil(width * 1.8 / step) + 1);
+    const sw = w / STRIPS;
+
+    stage.replaceChildren();
+    frames = Array.from({ length: total }, (_, i) => {
+      const img = images[i % images.length];
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) || 0;
+      const bw = img.naturalWidth * scale;
+      const bh = img.naturalHeight * scale;
+
+      return Array.from({ length: STRIPS }, (_, j) => {
+        const strip = document.createElement("span");
+        if (j === 0) strip.className = "is-first";
+        if (j === STRIPS - 1) strip.className = "is-last";
+        strip.style.width = sw + (j < STRIPS - 1 ? .8 : 0) + "px";
+        strip.style.height = h + "px";
+        strip.style.margin = `${-h / 2}px 0 0 ${-sw / 2}px`;
+        if (scale) {
+          strip.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+          strip.style.backgroundSize = `${bw}px ${bh}px`;
+          strip.style.backgroundPosition = `${(w - bw) / 2 - j * sw}px ${(h - bh) / 2}px`;
+        }
+        stage.append(strip);
+        return strip;
+      });
+    });
+    wake();
+  };
+
+  const render = (bend) => {
+    const radius = width / 2 / Math.sin(bend * Math.PI / 180);
+    const loop = frames.length * step;
+    const sw = w / STRIPS;
+
+    frames.forEach((strips, i) => {
+      const centre = ((i * step - offset) % loop + loop * 1.5) % loop - loop / 2;
+      strips.forEach((strip, j) => {
+        const arc = centre - w / 2 + (j + .5) * sw;
+        const angle = arc / radius;
+        const visible = Math.abs(angle) < 1.2 && Math.abs(arc) < width * .8;
+        strip.style.visibility = visible ? "" : "hidden";
+        if (!visible) return;
+        strip.style.transform = `translate3d(${radius * Math.sin(angle)}px,0,${radius * (1 - Math.cos(angle))}px) rotateY(${-angle}rad)`;
+      });
+    });
+  };
+
+  function tick(now) {
+    frame = 0;
+    if (!root.isConnected) return destroy();
+    const dt = Math.min((now - (last || now)) / 1000, .05);
+    last = now;
+
+    const style = getComputedStyle(root);
+    const speed = still.matches ? 0 : read(style, "--kx-speed", 40);
+    const bend = Math.max(1, read(style, "--kx-bend", 45));
+
+    if (!drag) {
+      velocity *= Math.pow(.04, dt);
+      offset += (speed + velocity) * dt;
+    }
+    render(bend);
+
+    if (speed || drag || Math.abs(velocity) > 1) wake();
+  }
+
+  listen(root, "pointerdown", (e) => {
+    if (e.button) return;
+    drag = { x: e.clientX, time: e.timeStamp, id: e.pointerId };
+    velocity = 0;
+    root.setPointerCapture(e.pointerId);
+    root.classList.add("is-dragging");
+    wake();
+  });
+
+  listen(root, "pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dt = Math.max(e.timeStamp - drag.time, 8) / 1000;
+    offset -= dx;
+    velocity = Math.max(-1600, Math.min(1600, -dx / dt));
+    drag.x = e.clientX;
+    drag.time = e.timeStamp;
+    wake();
+  });
+
+  const release = (e) => {
+    if (!drag) return;
+    if (e.timeStamp - drag.time > 80) velocity = 0;
+    drag = null;
+    root.classList.remove("is-dragging");
+    wake();
+  };
+  listen(root, "pointerup", release);
+  listen(root, "pointercancel", release);
+
+  listen(root, "keydown", (e) => {
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    velocity = dir * 700;
+    wake();
+  });
+
+  images.forEach((img) => listen(img, "load", layout));
+  const resize = new ResizeObserver(() => {
+    if (stage.clientWidth !== width) layout();
+  });
+  resize.observe(stage);
+  const restyle = new MutationObserver(layout);
+  restyle.observe(root, { attributes: true, attributeFilter: ["style"] });
+  if (el !== root) restyle.observe(el, { attributes: true, attributeFilter: ["style"] });
+
+  function destroy() {
+    cancelAnimationFrame(frame);
+    ac.abort();
+    resize.disconnect();
+    restyle.disconnect();
+  }
+
+  layout();
+  return destroy;
+},],
+'fabric-flow-carousel':[["kx-ff-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--fabric") ? el : el.querySelector(".kx-carousel--fabric");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track");
+  const title = root.querySelector(".kx-carousel__caption strong");
+  const meta = root.querySelector(".kx-carousel__caption span");
+  const count = Number(track.dataset.strips) || 20;
+
+  if (!track.children.length) {
+    const widths = track.dataset.widths.split(",");
+    for (let i = 1; i <= Number(track.dataset.count); i++) {
+      const li = document.createElement("li");
+      const img = new Image();
+      li.className = "kx-carousel__item";
+      img.src = track.dataset.src.replace("{i}", i).replace("{w}", widths[(i - 1) % widths.length]);
+      img.alt = "";
+      li.append(img);
+      track.append(li);
+    }
+  }
+
+  const cards = [...track.querySelectorAll(".kx-carousel__item")].map((item) => {
+    let cloth = item.querySelector(".kx-cloth");
+    if (!cloth) {
+      cloth = document.createElement("div");
+      cloth.className = "kx-cloth";
+      cloth.setAttribute("aria-hidden", "true");
+      for (let j = 0; j < count; j++) cloth.appendChild(document.createElement("span")).append(document.createElement("i"));
+      item.append(cloth);
+    }
+    let pin = item.querySelector(".kx-pin");
+    if (!pin) {
+      pin = document.createElement("b");
+      pin.className = "kx-pin";
+      pin.setAttribute("aria-hidden", "true");
+      item.append(pin);
+    }
+    return {
+      item,
+      pin,
+      tilt: (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .65),
+      drop: Math.random() * 2 - 1,
+      angle: 0,
+      spin: 0,
+      img: item.querySelector("img"),
+      strips: [...cloth.children],
+      y: new Float32Array(count + 1),
+      v: new Float32Array(count + 1),
+      x: 0,
+      w: 0
+    };
+  });
+  if (!cards.length) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn, options) =>
+    target.addEventListener(type, fn, { signal: ac.signal, ...options });
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let index = Math.floor((cards.length - 1) / 2);
+  let pos = 0, target = 0, speed = 0, shown = -1;
+  let drag = null, dragged = false, snapAt = 0;
+  let frame = 0, last = 0;
+
+  const read = (style, name, fallback) => {
+    const n = parseFloat(style.getPropertyValue(name));
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  const nearest = (p) =>
+    cards.reduce((best, c, i) => Math.abs(c.x - p) < Math.abs(cards[best].x - p) ? i : best, 0);
+
+  const wake = () => {
+    if (!frame) frame = requestAnimationFrame(tick);
+  };
+
+  const go = (i) => {
+    index = clamp(i, 0, cards.length - 1);
+    target = cards[index].x;
+    snapAt = 0;
+    wake();
+  };
+
+  const layout = () => {
+    const gap = read(getComputedStyle(root), "--kx-gap", 28);
+    let x = 0;
+    cards.forEach((card) => {
+      const { item, img, strips } = card;
+      const h = item.offsetHeight;
+      const ratio = img.naturalWidth ? img.naturalWidth / img.naturalHeight : .75;
+      const w = h * clamp(ratio, .6, 1.4);
+      item.style.width = w + "px";
+      card.w = w;
+      card.x = x + w / 2;
+      x += w + gap;
+
+      if (!img.naturalWidth) return;
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const bw = img.naturalWidth * scale;
+      const bh = img.naturalHeight * scale;
+      const sw = w / count;
+      strips.forEach((strip, j) => {
+        strip.style.width = sw + (j < count - 1 ? 1 : 0) + "px";
+        strip.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+        strip.style.backgroundSize = `${bw}px ${bh}px`;
+        strip.style.backgroundPosition = `${(w - bw) / 2 - j * sw}px ${(h - bh) / 2}px`;
+      });
+      item.classList.add("is-cloth");
+    });
+    pos = target = cards[index].x;
+    wake();
+  };
+
+  const caption = (i) => {
+    if (i === shown) return;
+    shown = i;
+    const { item, img } = cards[i];
+    title.textContent = item.dataset.title || img.alt || String(i + 1).padStart(2, "0");
+    meta.textContent = item.dataset.caption || `${i + 1} / ${cards.length}`;
+  };
+
+  function tick(now) {
+    frame = 0;
+    if (!root.isConnected) return destroy();
+    const steps = clamp(Math.round((now - (last || now)) / 16.7), 1, 3);
+    last = now;
+
+    const style = getComputedStyle(root);
+    const calm = still.matches;
+    const wind = calm ? 0 : read(style, "--kx-wind", 3);
+    const flow = calm ? 0 : read(style, "--kx-flow", 1);
+    const tension = read(style, "--kx-tension", .22);
+    const damping = read(style, "--kx-damping", .9);
+    const shade = read(style, "--kx-shade", 1);
+    const hang = read(style, "--kx-hang", 3);
+
+    if (snapAt && now > snapAt && !drag) go(nearest(target));
+
+    let energy = 0;
+    for (let s = 0; s < steps; s++) {
+      const before = pos;
+      pos += (target - pos) * (calm ? 1 : .11);
+      speed += ((pos - before) - speed) * .2;
+      const amp = wind + Math.min(Math.abs(speed) * flow * 1.6, 34);
+
+      cards.forEach((card) => {
+        const { y, v } = card;
+        const left = card.x - pos - card.w / 2;
+        const rest = (j) => Math.sin((left + j * card.w / count) / 95 + now * .0022) * amp;
+        for (let j = 0; j <= count; j++) {
+          const a = Math.max(j - 1, 0);
+          const b = Math.min(j + 1, count);
+          const off = y[j] - rest(j);
+          const near = (y[a] - rest(a) + y[b] - rest(b)) / 2;
+          v[j] = (v[j] + (near - off) * tension - off * .06) * damping;
+        }
+        for (let j = 0; j <= count; j++) {
+          y[j] += v[j];
+          energy = Math.max(energy, Math.abs(v[j]));
+        }
+
+        const sway = Math.sin(now * .0011 + card.tilt * 9) * wind * .15;
+        const trail = calm ? 0 : clamp(speed * .3, -8, 8);
+        card.spin = (card.spin + (card.tilt * hang + sway - trail - card.angle) * .018) * .94;
+        card.angle += card.spin;
+        energy = Math.max(energy, Math.abs(card.spin));
+      });
+    }
+
+    cards.forEach((card) => {
+      const x = card.x - pos;
+      card.item.style.transform = `translate(${x}px,${card.drop * hang * 6}px) rotate(${card.angle}deg)`;
+      card.pin.style.translate = `0 ${card.y[Math.round(count / 2)]}px`;
+      const sw = card.w / count;
+      card.strips.forEach((strip, j) => {
+        const slope = (card.y[j + 1] - card.y[j]) / sw;
+        strip.style.transform = `translateY(${(card.y[j] + card.y[j + 1]) / 2}px) skewY(${Math.atan(slope)}rad)`;
+        const light = strip.firstChild.style;
+        light.background = slope > 0 ? "#000" : "#fff";
+        light.opacity = Math.min(Math.abs(slope) * shade * (slope > 0 ? 1.4 : .7), .5);
+      });
+    });
+
+    caption(nearest(pos));
+
+    if (wind || drag || snapAt || energy > .02 || Math.abs(target - pos) > .1) wake();
+  }
+
+  const end = () => {
+    if (!drag) return;
+    drag = null;
+    root.classList.remove("is-dragging");
+    if (dragged) go(nearest(target + speed * 10));
+  };
+
+  listen(root, "pointerdown", (e) => {
+    if (e.button) return;
+    dragged = false;
+    snapAt = 0;
+    drag = { x: e.clientX, from: pos, id: e.pointerId };
+  });
+
+  listen(root, "pointermove", (e) => {
+    if (drag && e.pointerId === drag.id) {
+      const dx = e.clientX - drag.x;
+      if (!dragged && Math.abs(dx) > 6) {
+        dragged = true;
+        root.setPointerCapture(e.pointerId);
+        root.classList.add("is-dragging");
+      }
+      if (dragged) target = clamp(drag.from - dx, cards[0].x - 80, cards[cards.length - 1].x + 80);
+    } else if (!still.matches) {
+      const card = cards.find((c) => c.item.contains(e.target));
+      if (!card) return;
+      const box = card.item.getBoundingClientRect();
+      const at = (e.clientX - box.left) / box.width * count;
+      const push = clamp(e.movementY * .35 + e.movementX * .2, -6, 6);
+      for (let j = 0; j <= count; j++) card.v[j] += push * Math.exp(-((j - at) ** 2) / 8);
+      card.spin -= clamp(e.movementX, -12, 12) * .012;
+    }
+    wake();
+  });
+
+  listen(root, "pointerup", (e) => {
+    const card = cards.findIndex((c) => c.item.contains(e.target));
+    const tap = drag && !dragged;
+    end();
+    if (tap && card > -1) go(card);
+  });
+  listen(root, "pointercancel", end);
+  listen(root, "pointerleave", () => { if (!dragged) drag = null; });
+  listen(root, "dragstart", (e) => e.preventDefault());
+
+  listen(root, "keydown", (e) => {
+    const to = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: cards.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(to);
+  });
+
+  listen(root, "wheel", (e) => {
+    const delta = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 40 : 1);
+    const min = cards[0].x;
+    const max = cards[cards.length - 1].x;
+    if (e.ctrlKey || !delta || (delta < 0 && target <= min) || (delta > 0 && target >= max)) return;
+    e.preventDefault();
+    target = clamp(target + delta, min, max);
+    index = nearest(target);
+    snapAt = performance.now() + 160;
+    wake();
+  }, { passive: false });
+
+  const resize = new ResizeObserver(layout);
+  const restyle = new MutationObserver(layout);
+  resize.observe(root);
+  cards.forEach(({ item, img }) => {
+    resize.observe(item.firstElementChild);
+    listen(img, "load", layout);
+  });
+  restyle.observe(root, { attributes: true, attributeFilter: ["style"] });
+  if (el !== root) restyle.observe(el, { attributes: true, attributeFilter: ["style"] });
+
+  function destroy() {
+    cancelAnimationFrame(frame);
+    ac.abort();
+    resize.disconnect();
+    restyle.disconnect();
+  }
+
+  layout();
+  return destroy;
+},],
+'orbit-ring-carousel':[["kx-or-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--ring") ? el : el.querySelector(".kx-carousel--ring");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track");
+  const counter = root.querySelector(".kx-carousel__count");
+  const pad = (n) => String(n).padStart(2, "0");
+
+  if (!track.children.length) {
+    const titles = track.dataset.titles.split(",");
+    for (let i = 1; i <= Number(track.dataset.count); i++) {
+      const li = document.createElement("li");
+      const img = new Image();
+      const caption = document.createElement("figcaption");
+      li.className = "kx-carousel__item";
+      img.src = track.dataset.src.replace("{i}", i);
+      img.alt = titles[(i - 1) % titles.length];
+      [["strong", img.alt], ["span", track.dataset.meta], ["small", track.dataset.credit]].forEach(([tag, text]) => {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        caption.append(node);
+      });
+      li.append(img, caption);
+      track.append(li);
+    }
+  }
+
+  const items = [...track.children];
+  const total = items.length;
+  if (!total) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn, options) =>
+    target.addEventListener(type, fn, { signal: ac.signal, ...options });
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const wrap = (n) => ((n % total) + total) % total;
+  const offset = (i, from) => wrap(i - from + total / 2) - total / 2;
+  let pos = 0, target = 0, radius = 0;
+  let drag = null, dragged = false;
+  let frame = 0, wheelSum = 0, wheelLock = 0;
+
+  const render = () => {
+    const active = wrap(Math.round(pos));
+    items.forEach((item, i) => {
+      const angle = offset(i, pos) * Math.PI * 2 / total;
+      const depth = Math.cos(angle);
+      item.style.transform = `translate3d(${Math.sin(angle) * radius}px,0,${(depth - 1) * radius}px) rotateY(${angle}rad)`;
+      item.style.zIndex = Math.round((depth + 1) * 100);
+      item.style.filter = `brightness(${.25 + .75 * Math.pow((depth + 1) / 2, 1.6)})`;
+      item.classList.toggle("is-active", i === active);
+      item.setAttribute("aria-hidden", i !== active);
+    });
+    counter.textContent = `${pad(active + 1)} / ${pad(total)}`;
+  };
+
+  const tick = () => {
+    frame = 0;
+    if (!root.isConnected) return destroy();
+    const gapLeft = target - pos;
+    pos = still.matches || Math.abs(gapLeft) < .001 ? target : pos + gapLeft * .12;
+    render();
+    if (pos !== target) wake();
+  };
+
+  function wake() {
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  const go = (n) => {
+    target = Math.round(n);
+    wake();
+  };
+
+  const layout = () => {
+    const gap = parseFloat(getComputedStyle(root).getPropertyValue("--kx-gap"));
+    const width = items[0].offsetWidth + (Number.isFinite(gap) ? gap : 36);
+    radius = width / (2 * Math.tan(Math.PI / Math.max(total, 3)));
+    render();
+  };
+
+  listen(root.querySelector(".kx-carousel__prev"), "click", () => go(target - 1));
+  listen(root.querySelector(".kx-carousel__next"), "click", () => go(target + 1));
+  items.forEach((item, i) => listen(item, "click", () => {
+    if (!dragged) go(target + Math.round(offset(i, target)));
+  }));
+
+  listen(track, "pointerdown", (e) => {
+    dragged = false;
+    if (e.button) return;
+    drag = { x: e.clientX, from: pos, lastX: e.clientX, time: e.timeStamp, speed: 0, id: e.pointerId };
+  });
+
+  listen(track, "pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 6) return;
+    if (!dragged) {
+      dragged = true;
+      track.setPointerCapture(e.pointerId);
+      root.classList.add("is-dragging");
+    }
+    const unit = items[0].offsetWidth;
+    drag.speed = (drag.lastX - e.clientX) / Math.max(e.timeStamp - drag.time, 8) / unit;
+    drag.lastX = e.clientX;
+    drag.time = e.timeStamp;
+    pos = target = drag.from - dx / unit;
+    render();
+  });
+
+  const release = (e) => {
+    if (!drag) return;
+    const fling = e.timeStamp - drag.time < 80 ? Math.max(-2, Math.min(2, drag.speed * 180)) : 0;
+    drag = null;
+    root.classList.remove("is-dragging");
+    go(pos + fling);
+  };
+  listen(track, "pointerup", release);
+  listen(track, "pointercancel", release);
+  listen(track, "pointerleave", () => { if (!dragged) drag = null; });
+  listen(track, "dragstart", (e) => e.preventDefault());
+
+  listen(root, "keydown", (e) => {
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    go(target + dir);
+  });
+
+  listen(track, "wheel", (e) => {
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (e.ctrlKey || !delta) return;
+    e.preventDefault();
+    if (e.timeStamp < wheelLock) return;
+    wheelSum += delta * (e.deltaMode ? 40 : 1);
+    if (Math.abs(wheelSum) < 40) return;
+    go(target + Math.sign(wheelSum));
+    wheelSum = 0;
+    wheelLock = e.timeStamp + 220;
+  }, { passive: false });
+
+  const resize = new ResizeObserver(layout);
+  resize.observe(items[0]);
+  const restyle = new MutationObserver(layout);
+  restyle.observe(root, { attributes: true, attributeFilter: ["style"] });
+  if (el !== root) restyle.observe(el, { attributes: true, attributeFilter: ["style"] });
+
+  function destroy() {
+    cancelAnimationFrame(frame);
+    ac.abort();
+    resize.disconnect();
+    restyle.disconnect();
+  }
+
+  layout();
+  return destroy;
+},
+],
+'morph-gallery-carousel':[["kx-morph-carousel"],(el)=>{
+  const root = el.matches(".kx-carousel--morph") ? el : el.querySelector(".kx-carousel--morph");
+  if (!root) return;
+  const track = root.querySelector(".kx-carousel__track"), dots = root.querySelector(".kx-carousel__dots");
+
+  if (!track.children.length) for (let i = 1; i <= Number(track.dataset.count); i++) {
+    const li = document.createElement("li"), img = new Image();
+    li.className = "kx-carousel__item";
+    img.src = track.dataset.src.replace("{i}", i);
+    img.alt = "";
+    li.append(img);
+    track.append(li);
+  }
+
+  const items = [...track.children], total = items.length;
+  if (!total) return;
+
+  const ac = new AbortController();
+  const listen = (target, type, fn) => target.addEventListener(type, fn, { signal: ac.signal });
+  let active = 0, startX = null;
+
+  const go = (n) => {
+    const next = (n + total) % total;
+    if (next === active) return;
+    items.forEach((item, i) => {
+      item.classList.toggle("is-previous", i === active);
+      item.classList.toggle("is-active", i === next);
+      item.setAttribute("aria-hidden", i !== next);
+    });
+    active = next;
+    [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", i === active));
+    dots.scrollTo({ left: dots.children[active].offsetLeft - dots.clientWidth / 2, behavior: "smooth" });
+  };
+
+  dots.replaceChildren(...items.map((item, i) => {
+    const dot = document.createElement("button"), thumb = new Image();
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Go to image ${i + 1}`);
+    dot.setAttribute("aria-current", i === 0);
+    thumb.src = item.querySelector("img").src;
+    thumb.alt = "";
+    dot.append(thumb);
+    listen(dot, "click", () => go(i));
+    return dot;
+  }));
+  items.forEach((item, i) => { item.classList.toggle("is-active", i === 0); item.setAttribute("aria-hidden", i !== 0); });
+
+  listen(root.querySelector(".kx-carousel__prev"), "click", () => go(active - 1));
+  listen(root.querySelector(".kx-carousel__next"), "click", () => go(active + 1));
+  listen(dots, "animationend", () => { if (parseFloat(getComputedStyle(root).getPropertyValue("--_auto")) > 0) go(active + 1); });
+  listen(root, "keydown", (e) => { const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (dir) { e.preventDefault(); go(active + dir); } });
+  listen(root, "dragstart", (e) => e.preventDefault());
+  listen(root, "pointerdown", (e) => { startX = e.target.closest("button") ? null : e.clientX; });
+  listen(root, "pointerup", (e) => { if (startX !== null && Math.abs(e.clientX - startX) > 40) go(active + (e.clientX < startX ? 1 : -1)); startX = null; });
+  listen(root, "pointercancel", () => { startX = null; });
+
+  return () => ac.abort();
+},],
  
       /* loaders */
     'arc-loader': [["kx-arc"], null],
