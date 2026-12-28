@@ -3264,10 +3264,17 @@ mask-composite:intersect}
 
   render();
 
-  return () => ac.abort();
+  return () => ac.abort();},
+  `
+<section class="kx-carousel kx-carousel--wheel" tabindex="0" aria-roledescription="carousel" aria-label="Carousel">
+  <ul class="kx-carousel__track" data-count="10" data-src="https://picsum.photos/400/600?random={i}"></ul>
+  <button class="kx-carousel__prev" type="button" aria-label="Previous"></button>
+  <button class="kx-carousel__next" type="button" aria-label="Next"></button>
+</section>
+`
 
-},],
-'morph-gallery-carousel':[["kx-mq-carousel--wheel"],(el)=>{
+],
+'curve-marquee-carousel':[["kx-mq-carousel--wheel"],(el)=>{
   const root = el.matches(".kx-carousel--morph") ? el : el.querySelector(".kx-carousel--morph");
   if (!root) return;
   const track = root.querySelector(".kx-carousel__track"), dots = root.querySelector(".kx-carousel__dots");
