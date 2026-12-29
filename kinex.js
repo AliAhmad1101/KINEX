@@ -3038,7 +3038,8 @@ mask-composite:intersect}
 /* carousels */
  'scroll-wheel-carousel': [
   ["kx-carousel--wheel"],
-  (el)=>{const track = el.querySelector(".kx-carousel__track");
+  (el)=>{
+    const track = el.querySelector(".kx-carousel__track");
   const prev = el.querySelector(".kx-carousel__prev");
   const next = el.querySelector(".kx-carousel__next");
   const pad = (n) => String(n).padStart(2, "0");
@@ -4403,7 +4404,7 @@ mask-composite:intersect}
     
   };
 
-  const build = {
+   const build = {
     'flip-card': flip,
     ...Object.fromEntries(Object.entries(SPEC).map(([id, [cls, on, html]]) => [id, el => {
       el.classList.add(...cls);
@@ -4420,4 +4421,4 @@ mask-composite:intersect}
   new MutationObserver(init).observe(document.documentElement, { childList: true, subtree: true }); // components added later
 
   window.Kinex = { version: '1.1.1', init, components: Object.keys(build) };
-})();
+})(); 
