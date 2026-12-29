@@ -4055,6 +4055,5 @@ f:[
 {t:"range",v:"--kx-speed",l:"Speed",d:600,min:150,max:1200,step:50,u:"ms"}
 ]
 }
-],},
+],},}
 
-}
