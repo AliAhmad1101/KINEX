@@ -328,16 +328,3 @@ f:[
 ]
 
 }
-// ---------- TEMP LOADER (Testing Only) ----------
-
-const style = document.createElement("style");
-style.textContent = COMPONENT.css;
-document.head.appendChild(style);
-
-document.querySelectorAll("[data-kinex]").forEach(el => {
-
-    el.innerHTML = COMPONENT.html;
-
-    COMPONENT.on(el);
-
-});
