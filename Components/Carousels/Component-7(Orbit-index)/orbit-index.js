@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Orbit Index",
 desc:"Images orbit a hidden pivot while the active frame settles level beside an animated title.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--orbit" tabindex="0" aria-roledescription="carousel" aria-label="Projects">

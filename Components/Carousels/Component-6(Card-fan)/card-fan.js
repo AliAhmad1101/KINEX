@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Card Fan",
 desc:"A looping hand of cards that fans from a shared pivot, parts around the hovered card and riffles on drag.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--fan" tabindex="0" aria-roledescription="carousel" aria-label="Cards">

@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Morph Gallery",
 desc:"A full-frame gallery that dissolves softly between images, with thumbnail navigation and autoplay progress.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--morph" tabindex="0" aria-roledescription="carousel" aria-label="Gallery">

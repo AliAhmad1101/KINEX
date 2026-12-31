@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Logo Marquee",
 desc:"A seamless infinite strip of logo tiles tinted with the KINEX accent.",
-cat:"Marquees",
+cat:"carousels",
 
 html:`
 <section class="kx-marquee kx-marquee--logos" aria-label="Brands">

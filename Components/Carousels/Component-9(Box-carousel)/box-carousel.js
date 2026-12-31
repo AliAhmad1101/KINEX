@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Box Carousel",
 desc:"A rotating box that turns smoothly between images, with autoplay, drag and arrow keys.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--box" tabindex="0" aria-roledescription="carousel" aria-label="Gallery">

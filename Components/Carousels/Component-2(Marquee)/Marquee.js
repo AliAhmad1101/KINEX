@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Curve Marquee",
 desc:"A curved 3D wall of counter-scrolling image columns with pointer parallax and hover focus.",
-cat:"Marquees",
+cat:"carousels",
 
 html:`
 <section class="kx-marquee kx-marquee--curve" aria-label="Image marquee">

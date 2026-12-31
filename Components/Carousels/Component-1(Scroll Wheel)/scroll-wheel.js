@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Scroll Wheel",
 desc:"Scroll, drag or arrow through a curved wheel of captions with a synced image preview.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--wheel" tabindex="0" aria-roledescription="carousel" aria-label="Carousel">

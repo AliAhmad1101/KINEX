@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Orbit Ring",
 desc:"A 3D ring of captioned cards that spins with drag, scroll or arrows and settles on the front card.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--ring" tabindex="0" aria-roledescription="carousel" aria-label="Gallery">

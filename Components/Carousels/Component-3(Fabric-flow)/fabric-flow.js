@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Fabric Flow",
 desc:"A draggable gallery of pinned cloth images that hang at random angles, swing with scroll speed and ripple on touch.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--fabric" tabindex="0" aria-roledescription="carousel" aria-label="Gallery">

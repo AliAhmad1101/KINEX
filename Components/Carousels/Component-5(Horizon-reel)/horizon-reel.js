@@ -2,7 +2,7 @@ const COMPONENT = {
 
 name:"Horizon Reel",
 desc:"An endless reel of frames that sit flat at the centre, bend toward the viewer and dissolve at the edges.",
-cat:"Carousels",
+cat:"carousels",
 
 html:`
 <section class="kx-carousel kx-carousel--horizon" tabindex="0" aria-roledescription="carousel" aria-label="Featured frames">
