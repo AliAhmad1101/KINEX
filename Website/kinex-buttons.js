@@ -1,5 +1,4 @@
-/* KINEX buttons: shimmer-btn, magnetic-btn, ripple-btn, neon-btn, confetti-btn, progress-btn,
-   keycap-btn, hold-btn, sticker-btn */
+/* KINEX buttons */
 (() => {
   document.head.prepend(Object.assign(document.createElement('style'), { id: 'kx-btn-css', textContent: `
 .kx-b{--kx-fg:#fff;--kx-radius:999px;--kx-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;position:relative;overflow:hidden;isolation:isolate;padding:.85em 2em;border:0;border-radius:var(--kx-radius);color:var(--kx-fg);font-family:inherit;font-weight:700;font-size:var(--kx-size);line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .3s,filter .3s}
